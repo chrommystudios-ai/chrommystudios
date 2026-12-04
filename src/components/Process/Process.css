@@ -1,0 +1,218 @@
+.process__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  margin-bottom: clamp(40px, 6vw, 68px);
+}
+
+.process__intro {
+  max-width: 56ch;
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.process__timeline-wrap {
+  position: relative;
+}
+
+/* Mobile vertical connecting line */
+.process__line-track,
+.process__line-fill {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 11px;
+  width: 2px;
+  pointer-events: none;
+}
+
+.process__line-track {
+  background: var(--line);
+}
+
+.process__line-fill {
+  background: linear-gradient(
+    180deg,
+    var(--accent-orange) 0%,
+    var(--accent-coral) 35%,
+    var(--accent-blue) 75%,
+    var(--accent-indigo) 100%
+  );
+  box-shadow: 0 0 12px var(--blob-glow);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.process__line-fill--desktop {
+  display: none;
+}
+
+.process__line-fill--mobile {
+  display: block;
+}
+
+.process__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.process-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.process-step__marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.process-step__dot {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  margin-top: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--bg);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s var(--ease-out);
+}
+
+.process-step.is-active .process-step__dot {
+  border-color: var(--accent-orange);
+  background: var(--accent-orange);
+  box-shadow: 0 0 16px var(--blob-glow);
+  transform: scale(1.15);
+}
+
+.process-step__number {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+.process-step.is-active .process-step__number {
+  color: var(--text);
+}
+
+.process-step__content {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.process-step.is-active .process-step__content {
+  border-color: var(--glass-border);
+  background: linear-gradient(155deg, var(--card-gradient-from) 0%, var(--card-gradient-to) 100%);
+  box-shadow: var(--shadow-soft);
+}
+
+.process-step__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.process-step__desc {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+@media (min-width: 960px) {
+  .process__line-track,
+  .process__line-fill {
+    top: 16px;
+    bottom: auto;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    height: 2px;
+  }
+
+  .process__line-fill--mobile {
+    display: none;
+  }
+
+  .process__line-fill--desktop {
+    display: block;
+    background: linear-gradient(
+      90deg,
+      var(--accent-orange) 0%,
+      var(--accent-coral) 35%,
+      var(--accent-blue) 75%,
+      var(--accent-indigo) 100%
+    );
+    transform-origin: left center;
+  }
+
+  .process__steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .process-step {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 18px;
+    height: 100%;
+  }
+
+  .process-step__marker {
+    align-items: flex-start;
+    gap: 16px;
+    padding-left: 4px;
+  }
+
+  .process-step__dot {
+    margin-top: 9px;
+  }
+
+  .process-step__content {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-step__dot,
+  .process-step__number,
+  .process-step__content {
+    transition: none;
+  }
+
+  .process-step.is-active .process-step__dot {
+    transform: none;
+  }
+}
