@@ -8,6 +8,7 @@
   display: grid;
   gap: clamp(36px, 6vw, 72px);
   padding-block: clamp(16px, 3vw, 32px);
+  contain: layout style;
 }
 
 .contact__left {

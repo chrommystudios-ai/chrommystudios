@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, MotionConfig, type Transition, type Variants } from 'motion/react';
+import { AnimatePresence, m, MotionConfig, type Transition, type Variants } from 'motion/react';
 import type React from 'react';
 
 export type TextRevealPreset = 'blur' | 'fade-in-blur' | 'scale' | 'fade' | 'slide';
@@ -51,9 +51,9 @@ const presetVariants: Record<TextRevealPreset, { container: Variants; item: Vari
   blur: {
     container: defaultContainerVariants,
     item: {
-      exit: { filter: 'blur(12px)', opacity: 0 },
-      hidden: { filter: 'blur(12px)', opacity: 0 },
-      visible: { filter: 'blur(0px)', opacity: 1 },
+      exit: { opacity: 0 },
+      hidden: { opacity: 0 },
+      visible: { opacity: 1 },
     },
   },
   fade: {
@@ -67,9 +67,9 @@ const presetVariants: Record<TextRevealPreset, { container: Variants; item: Vari
   'fade-in-blur': {
     container: defaultContainerVariants,
     item: {
-      exit: { filter: 'blur(12px)', opacity: 0, y: 20 },
-      hidden: { filter: 'blur(12px)', opacity: 0, y: 20 },
-      visible: { filter: 'blur(0px)', opacity: 1, y: 0 },
+      exit: { opacity: 0, y: 20 },
+      hidden: { opacity: 0, y: 20 },
+      visible: { opacity: 1, y: 0 },
     },
   },
   scale: {
@@ -129,21 +129,21 @@ function SegmentItem({
 }) {
   const content =
     per === 'line' ? (
-      <motion.span style={BLOCK_STYLE} variants={variants}>
+      <m.span style={BLOCK_STYLE} variants={variants}>
         {segment}
-      </motion.span>
+      </m.span>
     ) : per === 'word' ? (
-      <motion.span aria-hidden="true" style={INLINE_PRE_STYLE} variants={variants}>
+      <m.span aria-hidden="true" style={INLINE_PRE_STYLE} variants={variants}>
         {segment}
-      </motion.span>
+      </m.span>
     ) : (
-      <motion.span style={INLINE_PRE_STYLE}>
+      <m.span style={INLINE_PRE_STYLE}>
         {segment.split('').map((char, i) => (
-          <motion.span aria-hidden="true" style={INLINE_PRE_STYLE} key={i} variants={variants}>
+          <m.span aria-hidden="true" style={INLINE_PRE_STYLE} key={i} variants={variants}>
             {char}
-          </motion.span>
+          </m.span>
         ))}
-      </motion.span>
+      </m.span>
     );
 
   if (!wrapperClassName) return content;
@@ -174,7 +174,7 @@ export function TextReveal({
   style,
 }: TextRevealProps) {
   const segments = splitText(children, per);
-  const MotionTag = motion[as as keyof typeof motion] as typeof motion.div;
+  const MotionTag = m[as as keyof typeof m] as typeof m.div;
 
   const base = preset ? presetVariants[preset] : { container: defaultContainerVariants, item: defaultItemVariants };
   const stagger = defaultStaggerTimes[per] / speedReveal;

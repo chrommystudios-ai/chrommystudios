@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { AnimatePresence, m, MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { siteContent } from '../../data/content';
 import { MenuToggleIcon } from '../ui/menu-toggle-icon';
@@ -49,11 +49,7 @@ export function Navbar() {
   }, [activeHref, movePill]);
 
   useEffect(() => {
-    const sections = siteContent.navLinks
-      .map((link) => document.querySelector<HTMLElement>(link.href))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (sections.length === 0) return undefined;
+    const observed = new Set<HTMLElement>();
 
     const unlockScroll = () => {
       scrollLockRef.current = false;
@@ -73,12 +69,39 @@ export function Navbar() {
       { rootMargin: '-35% 0px -50% 0px', threshold: [0.1, 0.25, 0.5] },
     );
 
-    sections.forEach((section) => observer.observe(section));
+    const observeSections = () => {
+      let allFound = true;
+      for (const link of siteContent.navLinks) {
+        const el = document.querySelector<HTMLElement>(link.href);
+        if (el) {
+          if (!observed.has(el)) {
+            observed.add(el);
+            observer.observe(el);
+          }
+        } else {
+          allFound = false;
+        }
+      }
+      return allFound;
+    };
+
+    let mutObserver: MutationObserver | undefined;
+    if (!observeSections()) {
+      const mainEl = document.getElementById('main') ?? document.body;
+      mutObserver = new MutationObserver(() => {
+        if (observeSections()) {
+          mutObserver?.disconnect();
+        }
+      });
+      mutObserver.observe(mainEl, { childList: true, subtree: true });
+    }
+
     window.addEventListener('scrollend', unlockScroll);
     window.addEventListener('wheel', unlockScroll, { passive: true });
     window.addEventListener('touchstart', unlockScroll, { passive: true });
 
     return () => {
+      mutObserver?.disconnect();
       observer.disconnect();
       window.removeEventListener('scrollend', unlockScroll);
       window.removeEventListener('wheel', unlockScroll);
@@ -144,7 +167,7 @@ export function Navbar() {
       <header ref={headerRef} className="site-header">
         <div className="container nav-bar">
           <a className="nav-brand-pill" href="#home" onClick={() => handleLinkClick('#home')}>
-            <motion.img
+            <m.img
               className="nav-brand__logo"
               src={siteContent.logo.src}
               alt={siteContent.logo.alt}
@@ -154,17 +177,17 @@ export function Navbar() {
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             />
-            <motion.span
+            <m.span
               className="nav-brand__name"
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
               {siteContent.companyName}
-            </motion.span>
+            </m.span>
           </a>
 
-          <motion.nav
+          <m.nav
             className="nav-pill"
             aria-label="Primary"
             initial={{ opacity: 0, y: -10 }}
@@ -190,9 +213,9 @@ export function Navbar() {
                 </a>
               );
             })}
-          </motion.nav>
+          </m.nav>
 
-          <motion.div
+          <m.div
             className="nav-actions"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -213,12 +236,12 @@ export function Navbar() {
             >
               <MenuToggleIcon open={menuOpen} duration={450} width={28} height={28} />
             </button>
-          </motion.div>
+          </m.div>
         </div>
 
         <AnimatePresence>
           {menuOpen && (
-            <motion.nav
+            <m.nav
               ref={mobileNavRef}
               className="mobile-nav"
               id="mobile-nav"
@@ -230,7 +253,7 @@ export function Navbar() {
             >
               <div className="mobile-nav__panel">
                 {siteContent.navLinks.map((link, index) => (
-                  <motion.a
+                  <m.a
                     key={link.href}
                     className="mobile-nav__link"
                     href={link.href}
@@ -240,13 +263,13 @@ export function Navbar() {
                     transition={{ duration: 0.22, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
                   >
                     {link.label}
-                  </motion.a>
+                  </m.a>
                 ))}
                 <a className="mobile-nav__cta" href={siteContent.navCta.href} onClick={() => handleLinkClick('#contact')}>
                   {siteContent.navCta.label}
                 </a>
               </div>
-            </motion.nav>
+            </m.nav>
           )}
         </AnimatePresence>
       </header>

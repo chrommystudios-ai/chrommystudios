@@ -1,24 +1,31 @@
-import { About } from './components/About/About';
-import { Contact } from './components/Contact/Contact';
-import { Footer } from './components/Footer/Footer';
+import { domAnimation, LazyMotion } from 'motion/react';
+import { lazy, Suspense } from 'react';
 import { Hero } from './components/Hero/Hero';
 import { Navbar } from './components/Navbar/Navbar';
-import { Process } from './components/Process/Process';
-import { Services } from './components/Services/Services';
+
+const About = lazy(() => import('./components/About/About').then((m) => ({ default: m.About })));
+const Services = lazy(() => import('./components/Services/Services').then((m) => ({ default: m.Services })));
+const Process = lazy(() => import('./components/Process/Process').then((m) => ({ default: m.Process })));
+const Contact = lazy(() => import('./components/Contact/Contact').then((m) => ({ default: m.Contact })));
+const Footer = lazy(() => import('./components/Footer/Footer').then((m) => ({ default: m.Footer })));
 
 export function App() {
   return (
-    <>
+    <LazyMotion features={domAnimation} strict>
       <Navbar />
       <main id="main">
         <Hero />
-        <About />
-        <Services />
-        <Process />
-        <Contact />
+        <Suspense fallback={null}>
+          <About />
+          <Services />
+          <Process />
+          <Contact />
+        </Suspense>
       </main>
-      <Footer />
-    </>
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
+    </LazyMotion>
   );
 }
 

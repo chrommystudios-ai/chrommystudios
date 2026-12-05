@@ -1,4 +1,4 @@
-import { motion, MotionConfig, type Easing, type TargetAndTransition, type Transition } from 'motion/react';
+import { m, MotionConfig, type Easing, type TargetAndTransition, type Transition } from 'motion/react';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 
 type BlurEffect = 'blur' | 'zoom' | 'tilt' | 'focus' | 'drift';
@@ -62,10 +62,8 @@ const SR_ONLY: CSSProperties = {
   userSelect: 'none',
 };
 
-const PIECE_STYLE: CSSProperties = { display: 'inline-block', willChange: 'transform, filter, opacity' };
+const PIECE_STYLE: CSSProperties = { display: 'inline-block', willChange: 'transform, opacity' };
 const WORD_STYLE: CSSProperties = { display: 'inline-flex' };
-
-const blurTo = (px: number) => `blur(${Math.max(0, px)}px)`;
 
 interface EffectSpec {
   from: Record<string, string | number>;
@@ -79,19 +77,18 @@ interface EffectSpec {
   exitEase: Easing;
 }
 
-const buildEffect = (effect: BlurEffect, direction: Direction, blur: number, distance: number): EffectSpec => {
+const buildEffect = (effect: BlurEffect, direction: Direction, _blur: number, distance: number): EffectSpec => {
   const [axis, sign] = AXES[direction] || AXES.top;
-  const b = Math.max(0, blur);
   const d = distance;
 
   if (effect === 'zoom') {
     return {
-      from: { filter: blurTo(b * 1.2), opacity: 0, scale: 1.4, [axis]: sign * d * 0.35 },
+      from: { opacity: 0, scale: 1.4, [axis]: sign * d * 0.35 },
       steps: [
-        { filter: blurTo(b * 0.2), opacity: 0.9, scale: 0.97, [axis]: -sign * d * 0.03 },
-        { filter: blurTo(0), opacity: 1, scale: 1, [axis]: 0 },
+        { opacity: 0.9, scale: 0.97, [axis]: -sign * d * 0.03 },
+        { opacity: 1, scale: 1, [axis]: 0 },
       ],
-      exit: { filter: blurTo(b), opacity: 0, scale: 0.82, [axis]: -sign * d * 0.2 },
+      exit: { opacity: 0, scale: 0.82, [axis]: -sign * d * 0.2 },
       times: [0, 0.6, 1],
       fade: EASE_OUT,
       bounce: 0.25,
@@ -104,18 +101,17 @@ const buildEffect = (effect: BlurEffect, direction: Direction, blur: number, dis
     const rotate = axis === 'y' ? 'rotateX' : 'rotateY';
     const lean = axis === 'y' ? -sign : sign;
     return {
-      from: { filter: blurTo(b), opacity: 0, [rotate]: lean * 55, [axis]: sign * d * 0.5, transformPerspective: 600 },
+      from: { opacity: 0, [rotate]: lean * 55, [axis]: sign * d * 0.5, transformPerspective: 600 },
       steps: [
         {
-          filter: blurTo(b * 0.15),
           opacity: 0.95,
           [rotate]: -lean * 8,
           [axis]: -sign * d * 0.04,
           transformPerspective: 600,
         },
-        { filter: blurTo(0), opacity: 1, [rotate]: 0, [axis]: 0, transformPerspective: 600 },
+        { opacity: 1, [rotate]: 0, [axis]: 0, transformPerspective: 600 },
       ],
-      exit: { filter: blurTo(b), opacity: 0, [rotate]: -lean * 40, [axis]: -sign * d * 0.3, transformPerspective: 600 },
+      exit: { opacity: 0, [rotate]: -lean * 40, [axis]: -sign * d * 0.3, transformPerspective: 600 },
       times: [0, 0.6, 1],
       fade: EASE_OUT,
       bounce: 0.3,
@@ -126,12 +122,12 @@ const buildEffect = (effect: BlurEffect, direction: Direction, blur: number, dis
   }
 
   if (effect === 'focus') {
-    const soft = { filter: blurTo(b * 1.4), opacity: 0.32, scale: 1.12 };
+    const soft = { opacity: 0.32, scale: 1.12 };
     return {
       from: soft,
       steps: [
-        { filter: blurTo(b * 0.1), opacity: 0.95, scale: 0.995 },
-        { filter: blurTo(0), opacity: 1, scale: 1 },
+        { opacity: 0.95, scale: 0.995 },
+        { opacity: 1, scale: 1 },
       ],
       exit: soft,
       times: [0, 0.72, 1],
@@ -146,12 +142,12 @@ const buildEffect = (effect: BlurEffect, direction: Direction, blur: number, dis
     const h = direction === 'right' ? 1 : -1;
     const v = axis === 'y' ? sign : 0;
     return {
-      from: { filter: blurTo(b), opacity: 0, x: h * d * 1.6, y: v * d * 0.3, skewX: h * 28 },
+      from: { opacity: 0, x: h * d * 1.6, y: v * d * 0.3, skewX: h * 28 },
       steps: [
-        { filter: blurTo(b * 0.15), opacity: 0.95, x: -h * d * 0.06, y: 0, skewX: -h * 7 },
-        { filter: blurTo(0), opacity: 1, x: 0, y: 0, skewX: 0 },
+        { opacity: 0.95, x: -h * d * 0.06, y: 0, skewX: -h * 7 },
+        { opacity: 1, x: 0, y: 0, skewX: 0 },
       ],
-      exit: { filter: blurTo(b), opacity: 0, x: -h * d * 1.2, y: -v * d * 0.2, skewX: h * 20 },
+      exit: { opacity: 0, x: -h * d * 1.2, y: -v * d * 0.2, skewX: h * 20 },
       times: [0, 0.62, 1],
       fade: EASE_OUT,
       bounce: 0.3,
@@ -161,12 +157,12 @@ const buildEffect = (effect: BlurEffect, direction: Direction, blur: number, dis
   }
 
   return {
-    from: { filter: blurTo(b), opacity: 0, [axis]: sign * d },
+    from: { opacity: 0, [axis]: sign * d },
     steps: [
-      { filter: blurTo(b / 2), opacity: 0.5, [axis]: (-sign * d) / 10 },
-      { filter: blurTo(0), opacity: 1, [axis]: 0 },
+      { opacity: 0.5, [axis]: (-sign * d) / 10 },
+      { opacity: 1, [axis]: 0 },
     ],
-    exit: { filter: blurTo(b), opacity: 0, [axis]: -sign * d * 0.6 },
+    exit: { opacity: 0, [axis]: -sign * d * 0.6 },
     times: [0, 0.5, 1],
     fade: 'linear',
     bounce: 0.35,
@@ -395,7 +391,7 @@ export function BlurText({
       : pieceStyle;
 
     return (
-      <motion.span
+      <m.span
         aria-hidden="true"
         key={piece.key}
         style={style}
@@ -404,7 +400,7 @@ export function BlurText({
         transition={transition}
       >
         {piece.content}
-      </motion.span>
+      </m.span>
     );
   };
 

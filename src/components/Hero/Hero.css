@@ -16,6 +16,7 @@
   overflow-x: clip;
   overflow-y: visible;
   pointer-events: none;
+  contain: layout style;
   z-index: 0;
 }
 

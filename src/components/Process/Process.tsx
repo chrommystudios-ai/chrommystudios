@@ -1,4 +1,4 @@
-import { motion, MotionConfig } from 'motion/react';
+import { m, MotionConfig } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { siteContent } from '../../data/content';
 import './Process.css';
@@ -45,7 +45,7 @@ export function Process() {
         <MotionConfig reducedMotion="user">
           <div className="process__timeline-wrap">
             <div className="process__line-track" aria-hidden="true" />
-            <motion.div
+            <m.div
               className="process__line-fill process__line-fill--desktop"
               aria-hidden="true"
               initial={{ scaleX: 0 }}
@@ -53,7 +53,7 @@ export function Process() {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
             />
-            <motion.div
+            <m.div
               className="process__line-fill process__line-fill--mobile"
               aria-hidden="true"
               initial={{ scaleY: 0 }}
@@ -65,7 +65,7 @@ export function Process() {
               {steps.map((step, index) => {
                 const isActive = Boolean(activeSteps[index]);
                 return (
-                  <motion.li
+                  <m.li
                     key={step.number}
                     ref={(el) => {
                       itemRefs.current[index] = el;
@@ -87,7 +87,7 @@ export function Process() {
                       <h3 className="process-step__title">{step.title}</h3>
                       <p className="process-step__desc">{step.description}</p>
                     </div>
-                  </motion.li>
+                  </m.li>
                 );
               })}
             </ol>
