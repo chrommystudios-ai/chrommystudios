@@ -21,7 +21,7 @@ export interface ProcessStep {
 export const siteContent = {
   companyName: 'Chrommy Studios',
   logo: {
-    src: '/logo.svg',
+    src: '/logo.webp',
     alt: 'Chrommy Studios logo',
   },
   navLinks: [
