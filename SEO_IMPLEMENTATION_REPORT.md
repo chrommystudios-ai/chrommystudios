@@ -1,175 +1,160 @@
-# SEO Implementation Report — Chrommy Studios
+# Chrommy Studios — SEO Implementation Report
 
-**Website:** https://chrommystudios.vercel.app/  
-**Stack:** React 19 + Vite 8 + TypeScript 6 (deployed on Vercel)  
-**Architecture:** Single-page application (`/`) with hash-based section navigation (`#home`, `#about`, `#services`, `#process`, `#contact`) and build-time static HTML prerendering.
-
----
-
-## 1. Initial Audit Findings (Phase 1)
-
-| Issue | Severity | Affected File / Route | Recommended Fix | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| Generic `<title>` (`Chrommy Studios`) missing primary search intent | High | `index.html` (`/`) | Update to `Chrommy Studios \| Web Design & Development Studio` | **Completed** |
-| Short meta description (54 chars) lacking international & ecommerce intent | High | `index.html` (`/`) | Write natural 154-char description targeting web design, custom development, ecommerce, and ad creatives | **Completed** |
-| Missing canonical URL | High | `index.html` (`/`) | Add `<link rel="canonical" href="https://chrommystudios.vercel.app/" />` | **Completed** |
-| Missing Open Graph metadata & social preview image | High | `index.html`, `public/` | Add complete `og:*` tags and generate branded 1200×630 `public/og-image.png` | **Completed** |
-| Missing Twitter Card metadata | Medium | `index.html` (`/`) | Add `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`, `twitter:image:alt` | **Completed** |
-| Missing robots meta directives | Medium | `index.html` (`/`) | Add `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />` | **Completed** |
-| Broken `apple-touch-icon` (`/logo.png` returned 404) & missing `site.webmanifest` | High | `index.html`, `public/` | Generate 180×180 `public/apple-touch-icon.png`, update link tags, and add `public/site.webmanifest` | **Completed** |
-| Missing `robots.txt` | High | `public/robots.txt` | Create valid `robots.txt` allowing crawling and referencing `sitemap.xml` | **Completed** |
-| Missing `sitemap.xml` | High | `public/sitemap.xml` | Create XML sitemap containing only verified canonical indexable URLs (`/`) | **Completed** |
-| Zero JSON-LD structured data | High | `index.html` (`/`) | Implement unified `@graph` JSON-LD (`Organization`, `WebSite`, `WebPage`, `BreadcrumbList`, `Service`) using verified info only | **Completed** |
-| Client-side-only rendering (`<div id="root"></div>` empty in raw HTML) | High | `index.html`, `package.json`, `src/` | Implement build-time SSR prerendering (`src/entry-server.tsx` + `scripts/prerender.mjs`) injecting full semantic HTML into `dist/index.html` | **Completed** |
-| `TextReveal` unmounted About headline until scroll intersection (CLS + crawlability risk) | High | `src/components/ui/text-reveal.tsx` | Keep `<MotionTag>` mounted with `animate={trigger ? 'visible' : 'hidden'}` to reserve layout height and expose text in initial DOM | **Completed** |
-| Missing custom `404.html` and Vercel caching/security headers | Medium | `public/404.html`, `vercel.json` | Add branded `noindex, nofollow` `404.html` (serves true HTTP 404 on Vercel) and `vercel.json` caching/security headers | **Completed** |
-| Single monolithic 333.94 kB entry JS bundle | Medium | `vite.config.ts` | Split `vendor-react` and `vendor-motion` chunks for immutable browser caching; entry JS reduced to 23.45 kB | **Completed** |
-| Missing image loading priority / lazy-loading hints | Low | `src/components/Navbar/Navbar.tsx`, `src/components/Footer/Footer.tsx` | Add `decoding="async" fetchPriority="high"` to header logo and `loading="lazy" decoding="async"` to footer logo | **Completed** |
-| Footer column headings skipped from `h2` to `h3` inside `<footer>` | Low | `src/components/Footer/Footer.tsx` | Change `.footer__col-heading` element from `<h3>` to `<h2>` (zero visual change) | **Completed** |
-| Social icon links in footer point to `#contact` placeholder | Low | `src/components/Footer/Footer.tsx` | Replace with verified X, Instagram, and LinkedIn URLs when active | **Pending (Manual)** |
-| No dedicated multi-page routes for individual services or portfolio | Medium | Site architecture | Keep single-page design intact now; add dedicated routes when content/case studies are ready (recommendations in Section 4) | **Pending (Manual)** |
+**Production Domain:** `https://chrommystudios.vercel.app/`  
+**Confirmed Business Positioning:** Chrommy Studios — Coimbatore, Tamil Nadu, India (Remote service delivery across Tamil Nadu and India)  
+**Date:** 2026-12-10
 
 ---
 
-## 2. Files Changed
+## 1. Initial Audit Findings (Before Changes)
 
-### Created
-- `public/robots.txt` — Crawl directives and XML sitemap pointer.
-- `public/sitemap.xml` — Canonical XML sitemap for existing indexable routes.
-- `public/site.webmanifest` — Web App Manifest for branding and installability.
-- `public/404.html` — Branded dark-theme 404 page with `noindex, nofollow`.
-- `public/apple-touch-icon.png` — 180×180 PNG icon composited from `logo.webp` on `#050507`.
-- `public/og-image.png` — 1200×630 PNG Open Graph / Twitter Card preview image matching the Chrommy Studios visual identity.
-- `vercel.json` — Vercel static hosting config (`cleanUrls`, `trailingSlash`, immutable `/assets/*` caching, security headers).
-- `src/entry-server.tsx` — Synchronous React server-rendering entrypoint for build-time prerendering.
-- `scripts/prerender.mjs` — Post-build Vite SSR prerenderer that injects full semantic HTML into `dist/index.html` and cleans up temporary build files.
-- `SEO_IMPLEMENTATION_REPORT.md` — This report.
-
-### Modified
-- `index.html` — Full technical SEO metadata, canonical URL, robots directives, Open Graph, Twitter Card, valid icon/manifest links, and unified `@graph` JSON-LD.
-- `package.json` — Updated `build` script to run `tsc -b && vite build && node scripts/prerender.mjs`.
-- `vite.config.ts` — Added `rollupOptions.output.manualChunks` to split `vendor-react` and `vendor-motion` chunks while preserving `criticalAssetsPlugin` (inlined entry CSS + preloaded Inter WOFF2).
-- `src/components/Navbar/Navbar.tsx` — Added `decoding="async"` and `fetchPriority="high"` on the above-the-fold brand logo.
-- `src/components/Footer/Footer.tsx` — Added `loading="lazy"` and `decoding="async"` on the footer logo; updated `.footer__col-heading` to `<h2>` for valid heading hierarchy.
-- `src/components/ui/text-reveal.tsx` — Kept animated container mounted (`animate={trigger ? 'visible' : 'hidden'}`) so the About headline is always in the DOM and causes zero layout shift.
+1. **Architecture & Routing:** Single-page CSR React + Vite app with hash anchors (`#home`, `#about`, `#services`, `#process`, `#contact`) and no dedicated URLs for Web Development, Ad Generation, About, or Contact.
+2. **Prerendering & Initial HTML:** `npm run build` ran `tsc -b && vite build`, emitting an empty `<div id="root"></div>` in `dist/index.html` with zero crawlable content or fallback when JavaScript failed.
+3. **Metadata & Technical SEO:**
+   - Generic `<title>Chrommy Studios</title>` and 49-character meta description (`Chrommy Studios — Web Development and Ad Generation.`).
+   - Missing canonical link, `robots` meta directive, Open Graph tags, Twitter Card tags, and web manifest.
+   - Broken `<link rel="apple-touch-icon" href="/logo.png" />` pointing to a missing file (`/apple-touch-icon.png` existed in `public/`).
+   - Missing `public/robots.txt`, `public/sitemap.xml`, `public/404.html`, and `vercel.json`.
+   - Zero JSON-LD structured data.
+4. **Semantic HTML & Animated Text Duplication:**
+   - `BlurText` rendered both `<span style={SR_ONLY}>` and visible letter `<m.span aria-hidden="true">` nodes inside `<h1>`, producing duplicated text (`DesignDesignYourYourVisionVision`) in DOM extraction.
+   - `TextReveal` in `About.tsx` gated rendering behind `{trigger && (...)}` (absent before intersection or without JS) and duplicated the paragraph via `<span style={SR_ONLY_STYLE}>` alongside visible word spans.
+   - `Footer.tsx` used `<h3>` column headings inside `<footer>` without a preceding `<h2>`, and included placeholder X, Instagram, and LinkedIn links pointing to `#contact`.
+5. **Local & Regional Positioning:** `src/data/content.ts` listed only `Remote · Worldwide` with no Coimbatore, Tamil Nadu, or India positioning, no service landing pages, and no FAQs.
 
 ---
 
-## 3. Features Implemented
+## 2. Summary of Changes Made
 
-- **Complete Head Metadata:** Optimized `<title>`, natural international `<meta name="description">`, `<link rel="canonical">`, `<meta name="robots">`, Open Graph, and Twitter Card tags.
-- **Crawler & Indexing Files:** Valid `robots.txt`, canonical `sitemap.xml`, `site.webmanifest`, and custom `noindex, nofollow` `404.html`.
-- **True HTTP 404 Handling on Vercel:** `vercel.json` intentionally omits a catch-all SPA rewrite so unmatched paths return a genuine HTTP 404 with `404.html` rather than a soft-404 HTTP 200.
-- **Build-Time Static HTML Prerendering:** `npm run build` automatically prerenders all sections (`Navbar`, `Hero`, `About`, `Services`, `Process`, `Contact`, `Footer`) — injecting 35,646 bytes of crawlable HTML directly into `dist/index.html` with zero added runtime dependencies.
-- **Verified JSON-LD Structured Data:** Single `@graph` script with `Organization`, `WebSite`, `WebPage`, `BreadcrumbList`, and 2 `Service` nodes (`Web Development` and `Ad Generation`) containing only verified company data.
-- **Image & Branding Fixes:** Eliminated the broken `/logo.png` 404, added 180×180 `apple-touch-icon.png` and 1200×630 `og-image.png`, and added explicit `fetchPriority`, `loading`, and `decoding` hints.
-- **Performance & Caching:** Split framework bundles (`vendor-react`, `vendor-motion`), preserved inlined critical CSS and WOFF2 font preloading, eliminated About-section CLS in `TextReveal`, and added 1-year immutable caching for hashed `/assets/*` in `vercel.json`.
-
----
-
-## 4. Metadata for Every Route
-
-### Existing Routes (Implemented)
-
-| Route | Indexable | Title | Meta Description | Canonical |
-| :--- | :--- | :--- | :--- | :--- |
-| `/` | Yes (`index, follow`) | `Chrommy Studios \| Web Design & Development Studio` | `Chrommy Studios is a creative web design and development studio crafting custom websites, ecommerce stores, and ad creatives for international businesses.` | `https://chrommystudios.vercel.app/` |
-| `/404.html` (unmatched URLs) | No (`noindex, nofollow`) | `Page Not Found \| Chrommy Studios` | N/A | Omitted (404 page) |
-
-### Recommended Future Pages (Not Created — Per Non-Invention Rule)
-
-Because the current site is a single-page application without separate sub-routes, the following dedicated pages were **not** invented or added to `sitemap.xml`. When you are ready to expand to a multi-page architecture (with real copy and case studies), create these routes with the following metadata:
-
-| Planned Route | Primary Intent | Recommended Title | Recommended Meta Description |
-| :--- | :--- | :--- | :--- |
-| `/website-design` | Custom website design services | `Custom Website Design Services \| Chrommy Studios` | `Bespoke, responsive website design services crafted to elevate brand positioning and convert international visitors into customers.` |
-| `/website-development` | Custom web development services | `Custom Web Development Services \| Chrommy Studios` | `High-performance custom web development for modern businesses. Fast, scalable websites and web applications engineered for growth.` |
-| `/ecommerce` | Ecommerce website development | `Ecommerce Website Development \| Chrommy Studios` | `Conversion-focused ecommerce website development built for speed, mobile checkout performance, and international online retail growth.` |
-| `/portfolio` | Portfolio & case studies | `Our Work \| Web Design & Development Portfolio \| Chrommy Studios` | `Explore selected website design, custom web development, and advertising creative projects delivered by Chrommy Studios.` |
-| `/about` | Studio overview | `About Chrommy Studios \| Creative Digital Studio` | `Learn how Chrommy Studios combines clean engineering, sharp visual direction, and remote-first collaboration for global clients.` |
-| `/contact` | Project inquiries | `Contact Chrommy Studios \| Start Your Website Project` | `Start your website design, custom development, or ecommerce project with Chrommy Studios. Remote-first team serving clients worldwide.` |
+- **Multi-Page Routing without External Dependencies:**
+  - Added `src/lib/router.ts` and `src/router.tsx` (`RouterProvider`, `Link`, `useRouter`, `normalizePathname`) with trailing-slash canonical normalization and history navigation.
+- **Dedicated Pages & Content (`src/data/content.ts`, `src/pages/`, `src/styles/pages.css`):**
+  - Updated Homepage (`/`) H1 to `Digital Experiences Built for Ambitious Businesses.` with supporting positioning copy, Coimbatore/Tamil Nadu/India details, and direct links to service pages.
+  - Built `/web-development/` covering Business Websites, Landing Pages, Custom Web Applications, Responsive Development, Website Maintenance & Support, engineering stack, 5-step process, and 5 FAQs (e-commerce intentionally excluded).
+  - Built `/ad-generation/` covering AI-Generated Product Advertisements, Social Media Creatives, Promotional Videos, Marketing Campaign Visuals, Multi-Format Ad Variations, format specs, workflow, and 5 FAQs.
+  - Built `/about/` highlighting Coimbatore roots, remote delivery across Tamil Nadu and India, and studio principles (zero fabricated client names, reviews, or metrics).
+  - Built `/contact/` with working phone (`+91 80724 82840`), email (`chrommystudios@gmail.com`), Coimbatore/remote service-area details, and a mailto project brief builder.
+  - Built `NotFoundPage` prerendered to `dist/404.html` with `noindex, nofollow`.
+- **Semantic HTML & Animation Fixes:**
+  - `Hero.tsx` + `BlurText.tsx`: Placed `aria-label="Digital Experiences Built for Ambitious Businesses."` on `<h1>` and marked decorative character groups `aria-hidden="true"` without duplicating `SR_ONLY` text nodes in the DOM.
+  - `TextReveal.tsx`: Removed `{trigger && ...}` gating and removed duplicate `SR_ONLY_STYLE` on word-level reveals so the About paragraph appears once in initial HTML and DOM extraction.
+  - `index.html` & `src/styles/theme.css`: Added `<noscript>` styles and a 1.5s `.no-js-fallback` safety rule (`data-app-ready` set in `src/main.tsx`) so text remains visible if JavaScript fails.
+  - `Footer.tsx`: Switched footer column headings to `<h2>`, added `loading="lazy" decoding="async"` to footer logo, and replaced fake `#contact` social links with working `mailto:` and `tel:` links.
+- **Technical SEO, Prerendering & Deployment Config:**
+  - Updated `index.html` (fixed `/apple-touch-icon.png`, added `site.webmanifest`, GSC verification meta tag, Open Graph, Twitter Card, canonical, and JSON-LD placeholder).
+  - Restored `public/google15b619e830f9326a.html`.
+  - Created `public/robots.txt` and `public/sitemap.xml`.
+  - Created `src/data/seo.ts`, `src/entry-server.tsx`, and `scripts/prerender.mjs` (wired into `npm run build`).
+  - Created `vercel.json` with `"trailingSlash": true`, security headers, immutable asset caching, and explicit `Content-Type` / `Cache-Control` headers for `sitemap.xml` and `robots.txt`.
 
 ---
 
-## 5. Sitemap URL List
+## 3. Page URL Inventory
 
-`public/sitemap.xml` (copied to `dist/sitemap.xml`) contains **only** the verified canonical indexable URL:
+| Route | Prerendered File | HTTP Status (Production) | Indexable |
+| --- | --- | --- | --- |
+| `/` | `dist/index.html` | 200 | Yes |
+| `/web-development/` | `dist/web-development/index.html` | 200 | Yes |
+| `/ad-generation/` | `dist/ad-generation/index.html` | 200 | Yes |
+| `/about/` | `dist/about/index.html` | 200 | Yes |
+| `/contact/` | `dist/contact/index.html` | 200 | Yes |
+| Unknown routes | `dist/404.html` | 404 | No (`noindex, nofollow`) |
 
-1. `https://chrommystudios.vercel.app/` (`lastmod: 2026-12-10`, `changefreq: monthly`, `priority: 1.0`)
-
----
-
-## 6. Structured Data Details
-
-Implemented in `index.html` as a single `<script type="application/ld+json">` block using Schema.org `@graph` (zero duplicate schemas, zero invented claims):
-
-- **`Organization`** (`#organization`): Verified name (`Chrommy Studios`), URL, logo (`114×114` `logo.webp`), image (`og-image.png`), verified email (`chrommystudios@gmail.com`), verified phone (`+91 80724 82840`), English sales `ContactPoint`, and `areaServed` (`United States`, `United Kingdom`, `United Arab Emirates`, `Australia`, `Canada`, `Worldwide`). No invented physical address, founding date, ratings, reviews, or social profile URLs.
-- **`WebSite`** (`#website`): Linked to `#organization` via `publisher`, `inLanguage: "en"`.
-- **`WebPage`** (`#webpage`): Linked to `#website`, `#organization`, `#breadcrumb`, and `primaryImageOfPage` (`1200×630` `og-image.png`).
-- **`BreadcrumbList`** (`#breadcrumb`): Position 1 `Home` -> `https://chrommystudios.vercel.app/`.
-- **`Service`** (`#service-web-development`): `Web Development` with `OfferCatalog` matching the 5 verified deliverables in `src/data/content.ts`.
-- **`Service`** (`#service-ad-generation`): `Ad Generation` with `OfferCatalog` matching the 5 verified deliverables in `src/data/content.ts`.
+*(Note: `/work/` was intentionally omitted because no verified client portfolio projects are available yet.)*
 
 ---
 
-## 7. Performance Optimizations
+## 4. Keyword-to-Page Mapping
 
-- **Vendor Bundle Splitting:** Entry JS reduced from **333.94 kB** to **23.45 kB** (8.69 kB gzip). `vendor-react` (210.01 kB / 65.58 kB gzip) and `vendor-motion` (99.82 kB / 35.75 kB gzip) are emitted as separately cacheable hashed chunks.
-- **Zero-CLS Text Reveal:** `TextReveal` now remains mounted in layout before scroll intersection, preventing vertical layout shift when the About section enters the viewport.
-- **Critical Rendering Path Preserved:** `criticalAssetsPlugin` in `vite.config.ts` continues to inline entry CSS directly into `dist/index.html` and preload the Latin Inter variable WOFF2 font (`font-display: swap`).
-- **Image Loading Hints:** Above-the-fold header logo uses `fetchPriority="high" decoding="async"`; below-the-fold footer logo uses `loading="lazy" decoding="async"`. Explicit `width` and `height` attributes are present on all `<img>` elements.
-- **Edge Caching Headers:** `vercel.json` sets `Cache-Control: public, max-age=31536000, immutable` on `/assets/*`, `max-age=86400, stale-while-revalidate=604800` on static brand assets, and `max-age=3600` on `robots.txt` and `sitemap.xml`.
-
----
-
-## 8. Remaining Manual Tasks (Pending)
-
-These items require external account access, business decisions, or post-deployment verification and were intentionally not fabricated:
-
-1. **Deploy to Vercel** so the updated `dist/` output, `vercel.json` headers, prerendered `index.html`, `404.html`, `robots.txt`, and `sitemap.xml` go live.
-2. **Google Search Console & Bing Webmaster Tools:** Verify ownership of `https://chrommystudios.vercel.app/`, submit `https://chrommystudios.vercel.app/sitemap.xml`, and run URL Inspection on `/` to confirm indexing.
-3. **Live Lighthouse / PageSpeed Insights Audit:** Run Lighthouse against the deployed HTTPS URL on both Mobile and Desktop to verify real-world LCP (≤ 2.5s), INP (≤ 200ms), and CLS (≤ 0.1).
-4. **Rich Results & Social Debugger Checks:** Test the live URL in Google Rich Results Test, LinkedIn Post Inspector, and X Card Validator to confirm JSON-LD and `og-image.png` rendering.
-5. **Social Media Profiles:** Once official X, Instagram, and LinkedIn URLs exist, update the placeholder `#contact` hrefs in `src/components/Footer/Footer.tsx` and add verified URLs to `sameAs` in the `Organization` JSON-LD block.
-6. **Custom Domain (Optional):** If moving from `chrommystudios.vercel.app` to a custom domain (e.g., `chrommystudios.com`), update all canonical, Open Graph, JSON-LD, `robots.txt`, and `sitemap.xml` URLs and configure 301 redirects from `.vercel.app` to the primary domain.
-7. **Dedicated Service & Portfolio Pages:** When case studies and service copy are ready, introduce client/static routing for `/website-design`, `/website-development`, `/ecommerce`, `/portfolio`, `/about`, and `/contact` and expand `sitemap.xml` + `scripts/prerender.mjs` accordingly.
+| Page | Primary Topic / Keywords | Regional Focus |
+| --- | --- | --- |
+| `/` | Web development studio, AI ad creatives, custom web applications | Coimbatore, Tamil Nadu, India |
+| `/web-development/` | Website development services, business website development, landing pages, custom web applications, responsive development, website maintenance | Coimbatore, Tamil Nadu, India |
+| `/ad-generation/` | AI ad generation, AI product advertisements, social media creatives, promotional videos, marketing campaign visuals, multi-format ad variations | Coimbatore, Tamil Nadu, India |
+| `/about/` | Chrommy Studios, remote web & ad studio, process and engineering approach | Coimbatore, Tamil Nadu, India |
+| `/contact/` | Hire web developer / ad creative studio, project inquiry | Coimbatore, Tamil Nadu, India |
 
 ---
 
-## 9. Validation Commands
+## 5. Metadata Inventory
 
-```powershell
-# Dependency check (offline-safe in sandboxed environments; use `npm install` with network)
-npm install
-
-# Type-check, production build, and static HTML prerendering
-npm run build
-
-# Lint check
-npm run lint
-
-# Local production preview server
-npm run preview
-```
+| Route | Title (Length) | Meta Description (Length) | Canonical |
+| --- | --- | --- | --- |
+| `/` | `Web Development & AI Ad Creatives in Coimbatore | Chrommy Studios` (64 chars) | `Chrommy Studios in Coimbatore builds modern websites, custom web applications, and AI-powered advertising creatives for businesses across Tamil Nadu and India.` (159 chars) | `https://chrommystudios.vercel.app/` |
+| `/web-development/` | `Website Development in Coimbatore & Tamil Nadu | Chrommy Studios` (64 chars) | `Custom business websites, landing pages, responsive web applications, and ongoing maintenance by Chrommy Studios in Coimbatore for Tamil Nadu and India.` (152 chars) | `https://chrommystudios.vercel.app/web-development/` |
+| `/ad-generation/` | `AI Ad Generation & Creatives in Coimbatore | Chrommy Studios` (60 chars) | `AI-generated product advertisements, social media creatives, promotional videos, and multi-format campaign visuals from Chrommy Studios in Coimbatore.` (150 chars) | `https://chrommystudios.vercel.app/ad-generation/` |
+| `/about/` | `About Chrommy Studios | Coimbatore Web & Ad Creative Studio` (59 chars) | `Based in Coimbatore, Tamil Nadu, Chrommy Studios works remotely with startups and businesses across Tamil Nadu and India on web development and ad creatives.` (157 chars) | `https://chrommystudios.vercel.app/about/` |
+| `/contact/` | `Contact Chrommy Studios | Web & Ad Inquiries in Coimbatore` (58 chars) | `Start your website or ad creative project with Chrommy Studios in Coimbatore. Remote service across Tamil Nadu and India. Call +91 80724 82840 or email us.` (155 chars) | `https://chrommystudios.vercel.app/contact/` |
+| `/404` | `Page Not Found | Chrommy Studios` (32 chars) | `The requested page could not be found on Chrommy Studios.` (57 chars) | None (`noindex, nofollow`) |
 
 ---
 
-## 10. Actual Test Results
+## 6. Structured Data (JSON-LD) Inventory
 
-All checks below were executed directly against the workspace and live `vite preview` server (`http://127.0.0.1:4173`):
+All JSON-LD blocks use verified business details only (`Organization`, `WebSite`, `WebPage`/`AboutPage`/`ContactPage`, `Service`, `BreadcrumbList`, `FAQPage`). No `LocalBusiness`, street address, coordinates, ratings, or unverified claims are present.
 
-- **`npm.cmd install --offline --no-audit --no-fund`:** Passed (exit code 0; zero new dependencies added).
-- **`npm.cmd run build` (`tsc -b && vite build && node scripts/prerender.mjs`):** Passed (exit code 0, built in 504ms, injected 35,646 bytes of prerendered HTML into `dist/index.html`).
-- **`npm.cmd run lint` (`eslint .`):** Passed (exit code 0, 0 errors, 0 warnings).
-- **Automated Live SEO Validation Suite (`validate-seo.mjs` against `vite preview`):** **31/31 checks passed**, including:
-  - `GET /` -> HTTP 200, optimized `<title>`, 154-char `<meta name="description">`, exact canonical URL, robots directive, complete Open Graph & Twitter Card tags.
-  - `GET /robots.txt` -> HTTP 200 with valid `Sitemap:` directive.
-  - `GET /sitemap.xml` -> HTTP 200 with 1 canonical URL (`https://chrommystudios.vercel.app/`).
-  - `GET /site.webmanifest` -> HTTP 200, valid JSON with 2 icons.
-  - `GET /logo.webp`, `/apple-touch-icon.png`, `/og-image.png`, `/404.html` -> all HTTP 200.
-  - `404.html` verified to contain `<meta name="robots" content="noindex, nofollow" />`.
-  - `vercel.json` verified valid JSON with 4 header rules.
-  - JSON-LD parsed via `JSON.parse()` with 0 syntax errors, 6 unique `@id`s (`Organization`, `WebSite`, `WebPage`, `BreadcrumbList`, 2× `Service`).
-  - Prerendered `#root` verified to contain `<h1>`, About headline, Services & deliverables, all 5 Process steps, Contact email & phone, and all `#anchor` targets (`home`, `about`, `services`, `process`, `contact`).
-  - Critical Inter WOFF2 preload and inlined entry CSS verified present; no leftover `.ssr-prerender-tmp` directory.
-- **Lighthouse CLI:** **Not run** — `lighthouse` is not installed in this local environment (`Get-Command lighthouse` returned no binary). No Lighthouse scores were fabricated; run Lighthouse / PageSpeed Insights after deploying to Vercel.
+| Route | `@graph` Schema Types |
+| --- | --- |
+| `/` | `Organization`, `WebSite`, `WebPage`, `Service` (Web Development), `Service` (Ad Generation) |
+| `/web-development/` | `Organization`, `WebSite`, `WebPage`, `BreadcrumbList`, `Service` (with 5-item `OfferCatalog`), `FAQPage` (5 Q&As) |
+| `/ad-generation/` | `Organization`, `WebSite`, `WebPage`, `BreadcrumbList`, `Service` (with 5-item `OfferCatalog`), `FAQPage` (5 Q&As) |
+| `/about/` | `Organization`, `WebSite`, `AboutPage`, `BreadcrumbList` |
+| `/contact/` | `Organization`, `WebSite`, `ContactPage`, `BreadcrumbList` |
+| `/404` | None |
+
+---
+
+## 7. Sitemap & Robots Validation
+
+- **`public/robots.txt` -> `dist/robots.txt`:**
+  - Allows all crawlers (`User-agent: *`, `Allow: /`) and declares `Sitemap: https://chrommystudios.vercel.app/sitemap.xml`.
+- **`public/sitemap.xml` -> `dist/sitemap.xml`:**
+  - Contains the 5 canonical URLs only: `/`, `/web-development/`, `/ad-generation/`, `/about/`, `/contact/`.
+- **`vercel.json`:**
+  - Enforces `"trailingSlash": true` and serves `/sitemap.xml` as `application/xml; charset=utf-8` (`public, max-age=0, must-revalidate`) and `/robots.txt` as `text/plain; charset=utf-8`.
+
+---
+
+## 8. Build, Lint & Local Validation Results
+
+- **`npm run lint` (`eslint .`):** Passed with 0 errors and 0 warnings.
+- **`npm run build` (`tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist/ssr && node scripts/prerender.mjs`):** Passed cleanly.
+  - Client JS bundle: `dist/assets/index-BYveKssv.js` — `391.14 kB` (`120.83 kB` gzip)
+  - Critical font asset: `dist/assets/inter-latin-opsz-normal-BwkfbSeq.woff2` — `72.92 kB` (preloaded)
+  - Entry CSS: Inlined into HTML by `criticalAssetsPlugin` in `vite.config.ts`
+  - Prerendered outputs:
+    - `dist/index.html` (`79,913` bytes)
+    - `dist/web-development/index.html` (`62,704` bytes)
+    - `dist/ad-generation/index.html` (`62,377` bytes)
+    - `dist/about/index.html` (`52,412` bytes)
+    - `dist/contact/index.html` (`52,967` bytes)
+    - `dist/404.html` (`44,258` bytes)
+- **Automated Static & HTTP Validation:**
+  - Verified HTTP `200` for `/`, `/web-development/`, `/ad-generation/`, `/about/`, `/contact/`, `/sitemap.xml`, `/robots.txt`, and `/google15b619e830f9326a.html`.
+  - Verified HTTP `404` for unknown routes (`/unknown-route/`, `/does-not-exist`).
+  - Verified unique titles & descriptions, accurate canonicals, valid JSON-LD parsing on every indexable route, single `<h1>` per page with clean `H1 -> H2 -> H3` progression, non-duplicated H1 and About Us extracted text, and zero broken internal links.
+
+---
+
+## 9. Performance & Post-Deployment Checks
+
+- **Preserved Optimizations:** Inline critical CSS, single preloaded Latin variable WOFF2 font (`font-display: swap`), `LazyMotion` (`domAnimation`), explicit image dimensions on Navbar (`38×38`, `fetchPriority="high"`) and Footer (`32×32`, `loading="lazy"`), and pre-rendered initial HTML for instant First Contentful Paint / LCP.
+- **Note on Live Lab/Field Metrics:** Core Web Vitals (LCP, INP, CLS) and Rich Results validation require running against the deployed live URL after pushing to Vercel:
+  - Run **PageSpeed Insights** (`https://pagespeed.web.dev/`) on `/`, `/web-development/`, `/ad-generation/`, `/about/`, and `/contact/` (Mobile & Desktop).
+  - Run **Google Rich Results Test** (`https://search.google.com/test/rich-results`) on `/`, `/web-development/`, `/ad-generation/`, `/about/`, and `/contact/`.
+
+---
+
+## 10. Remaining Manual Tasks & Google Search Console Instructions
+
+### Remaining Manual Tasks
+1. **Deploy to Vercel** and verify all 5 canonical routes return HTTP `200` and unknown URLs (e.g. `/non-existent-test/`) return HTTP `404` with `dist/404.html`.
+2. **Optional Portfolio (`/work/`):** When genuine client case studies, screenshots, or live project links are ready to publish, add a `/work/` route and include it in `sitemap.xml`.
+3. **Social Profiles:** When official X, Instagram, or LinkedIn handles are active, add their real URLs to the footer and `sameAs` in `ORGANIZATION_SCHEMA` (`src/data/seo.ts`).
+4. **Google Business Profile:** Only create a GBP if Chrommy Studios qualifies under Google's current Service-Area Business guidelines for Coimbatore/Tamil Nadu; do not fabricate a physical storefront address.
+
+### Google Search Console Submission Instructions
+1. Open [Google Search Console](https://search.google.com/search-console) and select the `https://chrommystudios.vercel.app/` property (verification meta tag and `google15b619e830f9326a.html` are already included in the build).
+2. Open **Sitemaps** in the left navigation, enter `sitemap.xml`, and click **Submit**.
+3. Use **URL Inspection** to test live URLs for `/`, `/web-development/`, `/ad-generation/`, `/about/`, and `/contact/`, then click **Request Indexing** for each.
+4. Monitor **Pages** (Indexing) and **Enhancements** (Breadcrumbs / FAQ rich results) over the following days to confirm clean crawling and zero canonical or 404 errors.

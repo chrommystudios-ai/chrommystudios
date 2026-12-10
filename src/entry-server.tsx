@@ -1,25 +1,14 @@
-import { domAnimation, LazyMotion } from 'motion/react';
+import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
-import { About } from './components/About/About';
-import { Contact } from './components/Contact/Contact';
-import { Footer } from './components/Footer/Footer';
-import { Hero } from './components/Hero/Hero';
-import { Navbar } from './components/Navbar/Navbar';
-import { Process } from './components/Process/Process';
-import { Services } from './components/Services/Services';
+import App from './App';
+import { getRouteSeo } from './data/seo';
 
-export function render(): string {
-  return renderToString(
-    <LazyMotion features={domAnimation} strict>
-      <Navbar />
-      <main id="main">
-        <Hero />
-        <About />
-        <Services />
-        <Process />
-        <Contact />
-      </main>
-      <Footer />
-    </LazyMotion>,
+export function renderRoute(url: string) {
+  const html = renderToString(
+    <StrictMode>
+      <App initialPath={url} />
+    </StrictMode>,
   );
+  const seo = getRouteSeo(url);
+  return { html, seo };
 }

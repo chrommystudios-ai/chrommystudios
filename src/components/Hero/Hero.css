@@ -123,9 +123,9 @@
   display: flex;
   flex-direction: column;
   font-family: var(--font-display);
-  font-size: clamp(4rem, 19vw, 10rem);
+  font-size: clamp(2.1rem, 8.2vw, 3.6rem);
   font-weight: 300;
-  line-height: 0.94;
+  line-height: 1.02;
   letter-spacing: -0.04em;
   color: var(--text);
 }
@@ -144,7 +144,7 @@
 
 .hero__side-caption {
   margin-top: 20px;
-  max-width: 30ch;
+  max-width: 36ch;
   text-align: center;
   font-size: 15px;
   line-height: 1.55;
@@ -216,8 +216,8 @@
   }
 
   .hero__title {
-    font-size: clamp(4.5rem, 12vw, 10rem);
-    line-height: 0.98;
+    font-size: clamp(3rem, 6.2vw, 5.5rem);
+    line-height: 1.02;
   }
 
   .liquid-blob--top {
@@ -261,12 +261,12 @@
 
   .hero__line--2 {
     align-self: flex-end;
-    padding-right: clamp(8px, 6vw, 72px);
+    padding-right: clamp(0px, 3vw, 36px);
   }
 
   .hero__line--3 {
-    align-self: center;
-    padding-right: clamp(0px, 10vw, 120px);
+    align-self: flex-end;
+    padding-right: clamp(24px, 12vw, 180px);
   }
 }
 
@@ -274,11 +274,11 @@
   .hero__side-caption {
     position: absolute;
     left: 0;
-    top: 56%;
+    top: 64%;
     margin-top: 0;
-    max-width: 26ch;
+    max-width: 34ch;
     text-align: left;
-    font-size: 14px;
+    font-size: 14.5px;
   }
 }
 

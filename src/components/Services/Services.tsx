@@ -1,5 +1,6 @@
 import { siteContent } from '../../data/content';
 import { useReveal } from '../../hooks/useReveal';
+import { Link } from '../../router';
 import './Services.css';
 
 export function Services() {
@@ -40,6 +41,13 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
+
+                <div className="service-card__footer">
+                  <Link className="service-card__link" href={service.href}>
+                    <span>{service.ctaLabel}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
               </div>
             </article>
           ))}
