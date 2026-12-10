@@ -15,6 +15,8 @@ export function Footer() {
               alt={siteContent.logo.alt}
               width={32}
               height={32}
+              loading="lazy"
+              decoding="async"
             />
             <span>{siteContent.companyName}</span>
           </a>
@@ -64,7 +66,7 @@ export function Footer() {
         <nav className="footer__columns" aria-label="Footer navigation">
           {siteContent.footer.columns.map((col) => (
             <div key={col.heading} className="footer__col">
-              <h3 className="footer__col-heading">{col.heading}</h3>
+              <h2 className="footer__col-heading">{col.heading}</h2>
               <ul className="footer__col-list">
                 {col.links.map((link) => (
                   <li key={link.label}>

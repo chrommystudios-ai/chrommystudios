@@ -210,30 +210,28 @@ export function TextReveal({
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence mode="popLayout">
-        {trigger && (
-          <MotionTag
-            id={id}
-            animate="visible"
-            className={className}
-            exit="exit"
-            initial="hidden"
-            onAnimationComplete={onAnimationComplete}
-            onAnimationStart={onAnimationStart}
-            style={style}
-            variants={computedVariants.container}
-          >
-            {per !== 'line' ? <span style={SR_ONLY_STYLE}>{children}</span> : null}
-            {segments.map((segment, index) => (
-              <SegmentItem
-                key={`${per}-${index}-${segment}`}
-                per={per}
-                segment={segment}
-                variants={computedVariants.item}
-                wrapperClassName={segmentWrapperClassName}
-              />
-            ))}
-          </MotionTag>
-        )}
+        <MotionTag
+          id={id}
+          animate={trigger ? 'visible' : 'hidden'}
+          className={className}
+          exit="exit"
+          initial="hidden"
+          onAnimationComplete={onAnimationComplete}
+          onAnimationStart={onAnimationStart}
+          style={style}
+          variants={computedVariants.container}
+        >
+          {per !== 'line' ? <span style={SR_ONLY_STYLE}>{children}</span> : null}
+          {segments.map((segment, index) => (
+            <SegmentItem
+              key={`${per}-${index}-${segment}`}
+              per={per}
+              segment={segment}
+              variants={computedVariants.item}
+              wrapperClassName={segmentWrapperClassName}
+            />
+          ))}
+        </MotionTag>
       </AnimatePresence>
     </MotionConfig>
   );

@@ -1,0 +1,21 @@
+{
+  "name": "Chrommy Studios",
+  "short_name": "Chrommy Studios",
+  "description": "Web Design, Custom Web Development, and Ad Generation Studio.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "icons": [
+    {
+      "src": "/logo.webp",
+      "sizes": "114x114",
+      "type": "image/webp"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
