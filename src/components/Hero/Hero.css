@@ -63,24 +63,6 @@
   display: block;
 }
 
-.hero__line--with-doodle {
-  display: inline-flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 0.12em;
-}
-
-.hero__spark-lines {
-  width: 0.44em;
-  height: 0.4em;
-  margin-top: 0.04em;
-  flex-shrink: 0;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-  fill: none;
-}
-
 .hero__line--final {
   display: flex;
   flex-wrap: wrap;

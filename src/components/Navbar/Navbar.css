@@ -52,24 +52,6 @@
   object-fit: contain;
 }
 
-.nav-brand__name {
-  position: relative;
-  display: inline-block;
-  padding-bottom: 6px;
-  line-height: 1.05;
-}
-
-.nav-brand__brush {
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  bottom: -4px;
-  width: calc(100% + 4px);
-  height: 11px;
-  pointer-events: none;
-  overflow: visible;
-}
-
 .nav-pill {
   position: relative;
   z-index: 10;

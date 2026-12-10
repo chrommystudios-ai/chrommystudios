@@ -234,23 +234,7 @@ export function Navbar() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span>{siteContent.companyName}</span>
-              <svg
-                className="nav-brand__brush"
-                viewBox="0 0 200 14"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path
-                  d="M2,4.5 C46,1.4 118,1.2 197,3.3 C199.2,3.4 199.4,5.2 196.4,5.4 C121,3.5 48,4.0 3.4,6.6 C0.6,6.7 0.2,4.6 2,4.5 Z"
-                  fill="var(--ink)"
-                />
-                <path
-                  d="M9,10.1 C64,7.5 133,7.9 190,9.7 C192.2,9.8 192,11.7 189.2,11.8 C131,10.0 64,9.9 10.4,12.2 C7.4,12.3 6.8,10.2 9,10.1 Z"
-                  fill="var(--orange)"
-                />
-              </svg>
+              {siteContent.companyName}
             </m.span>
           </a>
 

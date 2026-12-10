@@ -58,22 +58,12 @@ export function Hero() {
               </m.span>
 
               <m.span
-                className="hero__line hero__line--with-doodle"
+                className="hero__line"
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
               >
-                <span>{line2}</span>
-                <svg
-                  className="hero__spark-lines"
-                  viewBox="0 0 44 40"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M6 20 L15 4" />
-                  <path d="M16 25 L34 11" />
-                  <path d="M19 34 L39 27" />
-                </svg>
+                {line2}
               </m.span>
 
               <m.span
