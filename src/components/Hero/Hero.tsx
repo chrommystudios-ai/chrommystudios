@@ -18,7 +18,6 @@ export function Hero() {
     ctaHref,
     secondaryLabel,
     secondaryHref,
-    sideLabel,
   } = siteContent.hero;
 
   return (
@@ -153,14 +152,6 @@ export function Hero() {
             </m.div>
           </div>
         </div>
-
-        <aside className="hero__side-label" aria-hidden="true">
-          <span className="hero__side-line" />
-          <span className="hero__side-text">{sideLabel}</span>
-          <svg className="hero__side-sparkle" viewBox="0 0 24 24" width="16" height="16" focusable="false">
-            <path d="M12 1 Q13.5 10.5 23 12 Q13.5 13.5 12 23 Q10.5 13.5 1 12 Q10.5 10.5 12 1 Z" />
-          </svg>
-        </aside>
       </section>
     </MotionConfig>
   );

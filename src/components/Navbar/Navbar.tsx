@@ -64,63 +64,86 @@ export function Navbar() {
   useEffect(() => {
     if (!isHomePage) return undefined;
 
-    const observed = new Set<HTMLElement>();
+    if (window.location.hash) {
+      scrollLockRef.current = true;
+      window.clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = window.setTimeout(() => {
+        scrollLockRef.current = false;
+      }, 900);
+    }
+
+    let rafId = 0;
 
     const unlockScroll = () => {
       scrollLockRef.current = false;
       window.clearTimeout(scrollTimerRef.current);
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (scrollLockRef.current) return;
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) {
-          const matching = siteContent.navLinks.find((link) => link.sectionId === visible.target.id);
-          if (matching) {
-            setScrollActiveHref(matching.href);
-          }
-        }
-      },
-      { rootMargin: '-35% 0px -50% 0px', threshold: [0.1, 0.25, 0.5] },
-    );
+    const syncActiveSection = () => {
+      rafId = 0;
+      if (scrollLockRef.current) return;
 
-    const observeSections = () => {
-      let allFound = true;
-      for (const link of siteContent.navLinks) {
-        const el = document.getElementById(link.sectionId);
-        if (el) {
-          if (!observed.has(el)) {
-            observed.add(el);
-            observer.observe(el);
-          }
+      const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 68;
+      const probeY = headerHeight + window.innerHeight * 0.25;
+      const atTop = window.scrollY <= 24;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+      let matched = siteContent.navLinks[0];
+
+      if (!atTop) {
+        if (atBottom) {
+          matched = siteContent.navLinks[siteContent.navLinks.length - 1] ?? matched;
         } else {
-          allFound = false;
+          for (const link of siteContent.navLinks) {
+            const el = document.getElementById(link.sectionId);
+            if (!el) continue;
+            if (el.getBoundingClientRect().top <= probeY) {
+              matched = link;
+            }
+          }
         }
       }
-      return allFound;
+
+      if (!matched) return;
+
+      setScrollActiveHref((prev) => (prev === matched.href ? prev : matched.href));
+
+      const targetUrl = matched.sectionId === 'home' ? '/' : `/#${matched.sectionId}`;
+      const currentUrl = `${window.location.pathname}${window.location.hash}`;
+      if (currentUrl !== targetUrl) {
+        window.history.replaceState(window.history.state, '', targetUrl);
+      }
     };
 
-    let mutObserver: MutationObserver | undefined;
-    if (!observeSections()) {
-      const mainEl = document.getElementById('main') ?? document.body;
-      mutObserver = new MutationObserver(() => {
-        if (observeSections()) {
-          mutObserver?.disconnect();
-        }
-      });
-      mutObserver.observe(mainEl, { childList: true, subtree: true });
-    }
+    const scheduleSync = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(syncActiveSection);
+      }
+    };
 
+    // Wait for lazy home sections to mount before initial sync
+    const mainEl = document.getElementById('main') ?? document.body;
+    const mutObserver = new MutationObserver(() => {
+      scheduleSync();
+    });
+    mutObserver.observe(mainEl, { childList: true, subtree: true });
+
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
     window.addEventListener('scrollend', unlockScroll);
     window.addEventListener('wheel', unlockScroll, { passive: true });
     window.addEventListener('touchstart', unlockScroll, { passive: true });
 
+    if (!window.location.hash) {
+      scheduleSync();
+    }
+
     return () => {
-      mutObserver?.disconnect();
-      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+      mutObserver.disconnect();
+      window.removeEventListener('scroll', scheduleSync);
+      window.removeEventListener('resize', scheduleSync);
       window.removeEventListener('scrollend', unlockScroll);
       window.removeEventListener('wheel', unlockScroll);
       window.removeEventListener('touchstart', unlockScroll);

@@ -109,6 +109,15 @@ export function navigate(to: string) {
     return;
   }
 
+  if (resolvedPath === currentPath && !targetHash && resolvedPath === '/') {
+    if (window.location.hash) {
+      window.history.pushState({}, '', '/');
+      window.dispatchEvent(new Event(NAVIGATE_EVENT));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
   if (fullTarget !== `${currentPath}${window.location.hash}`) {
     window.history.pushState({}, '', fullTarget);
   }
