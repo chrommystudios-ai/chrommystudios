@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { domAnimation, LazyMotion } from 'motion/react';
 import { lazy, Suspense } from 'react';
 import { Hero } from './components/Hero/Hero';
@@ -25,6 +26,7 @@ export function App() {
       <Suspense fallback={null}>
         <Footer />
       </Suspense>
+      <Analytics />
     </LazyMotion>
   );
 }
