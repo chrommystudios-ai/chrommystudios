@@ -1,3 +1,7 @@
+.services {
+  border-top: var(--border-ink);
+}
+
 .services__header {
   display: flex;
   flex-direction: column;
@@ -9,14 +13,16 @@
 
 .services__intro {
   max-width: 52ch;
-  font-size: clamp(16px, 1.5vw, 18px);
-  color: var(--text-soft);
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.5;
+  color: var(--ink);
 }
 
 .services__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 24px;
   align-items: stretch;
 }
 
@@ -25,70 +31,64 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: clamp(20px, 2.8vw, 28px);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: var(--shadow-soft);
+  padding: clamp(22px, 3vw, 32px);
+  border: var(--border-ink);
+  border-radius: var(--radius-l);
+  background: var(--paper-2);
+  box-shadow: var(--shadow-ink-lg);
   overflow: hidden;
   transition:
-    transform 0.25s var(--ease-out),
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out);
 }
 
 .service-card--indigo {
-  background:
-    radial-gradient(circle at 16% 84%, var(--card-gradient-from) 0%, transparent 62%),
-    radial-gradient(circle at 88% 14%, var(--card-gradient-from) 0%, transparent 45%),
-    var(--card-gradient-to);
+  background: var(--paper);
 }
 
 .service-card--warm {
-  background:
-    radial-gradient(circle at 84% 18%, var(--card-gradient-from) 0%, transparent 52%),
-    radial-gradient(circle at 18% 86%, var(--blob-glow) 0%, transparent 48%),
-    var(--card-gradient-to);
+  background: var(--paper-2);
 }
 
 .service-card__num {
   font-family: var(--font-display);
-  font-size: clamp(32px, 3.8vw, 46px);
-  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(36px, 4vw, 50px);
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--muted);
+  letter-spacing: -0.02em;
+  color: var(--orange);
 }
 
 .service-card__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .service-card__title {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 2.6vw, 30px);
-  font-weight: 600;
-  line-height: 1.15;
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 0.98;
   letter-spacing: -0.025em;
-  color: var(--text);
+  color: var(--ink);
 }
 
 .service-card__desc {
   font-size: 15px;
-  line-height: 1.6;
-  color: var(--text-soft);
+  line-height: 1.5;
+  color: var(--ink);
 }
 
 .service-card__list {
   list-style: none;
   margin: 4px 0 0;
-  padding: 12px 0 0;
-  border-top: 1px solid var(--line);
+  padding: 14px 0 0;
+  border-top: var(--border-ink);
   display: grid;
-  gap: 8px;
+  gap: 9px;
 }
 
 .service-card__item {
@@ -96,46 +96,46 @@
   align-items: center;
   gap: 10px;
   font-size: 14.5px;
-  color: var(--text);
+  font-weight: 500;
+  color: var(--ink);
 }
 
 .service-card__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  border: 1.5px solid var(--ink);
   flex-shrink: 0;
-  background: var(--accent-orange);
-}
-
-.service-card--indigo .service-card__dot {
-  background: var(--accent-blue);
+  background: var(--orange);
 }
 
 .service-card__footer {
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 16px;
 }
 
 .service-card__link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--text);
-  transition: color 0.2s ease, gap 0.2s var(--ease-out);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--ink);
+  transition: color 0.16s ease, text-decoration-color 0.16s ease, gap 0.16s var(--ease-out);
 }
 
-.service-card--indigo .service-card__link:hover {
-  color: var(--accent-blue);
-}
-
-.service-card--warm .service-card__link:hover {
-  color: var(--accent-orange);
+.service-card__link:hover {
+  color: var(--orange-deep);
+  text-decoration-color: var(--orange);
 }
 
 .service-card__arrow {
-  transition: transform 0.2s var(--ease-out);
+  transition: transform 0.16s var(--ease-out);
 }
 
 .service-card__link:hover .service-card__arrow {
@@ -145,7 +145,7 @@
 .services__actions {
   display: flex;
   justify-content: center;
-  margin-top: clamp(24px, 3.5vw, 36px);
+  margin-top: clamp(28px, 4vw, 40px);
 }
 
 .services__all-link {
@@ -153,37 +153,33 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 0 24px;
-  border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
-  box-shadow: var(--shadow-soft);
-  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+  min-height: 48px;
+  padding: 14px 28px;
+  border-radius: var(--radius-m);
+  border: var(--border-ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: var(--shadow-ink);
+  transition: transform 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
 }
 
 @media (hover: hover) {
   .services__all-link:hover {
-    transform: translateY(-1px);
-    border-color: var(--line-strong);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-orange);
   }
-}
 
-@media (hover: hover) {
+  .services__all-link:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+
   .service-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--line-strong);
-  }
-
-  .service-card--warm:hover {
-    border-color: var(--accent-orange);
-  }
-
-  .service-card--indigo:hover {
-    border-color: var(--accent-blue);
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-orange-lg);
   }
 }
 
@@ -195,11 +191,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service-card {
+  .service-card,
+  .services__all-link {
     transition: none;
   }
 
-  .service-card:hover {
+  .service-card:hover,
+  .services__all-link:hover {
     transform: none;
+    box-shadow: var(--shadow-ink-lg);
   }
 }

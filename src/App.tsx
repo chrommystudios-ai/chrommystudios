@@ -1,22 +1,25 @@
 import { domAnimation, LazyMotion } from 'motion/react';
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
 import { Hero } from './components/Hero/Hero';
 import { Navbar } from './components/Navbar/Navbar';
+import { AllServicesPage } from './components/ServicePage/AllServicesPage';
+import { ServiceDetailPage } from './components/ServicePage/ServiceDetailPage';
 import { useRoute } from './lib/router';
 
 const About = lazy(() => import('./components/About/About').then((m) => ({ default: m.About })));
 const Services = lazy(() => import('./components/Services/Services').then((m) => ({ default: m.Services })));
 const Contact = lazy(() => import('./components/Contact/Contact').then((m) => ({ default: m.Contact })));
 const Footer = lazy(() => import('./components/Footer/Footer').then((m) => ({ default: m.Footer })));
-const AllServicesPage = lazy(() =>
-  import('./components/ServicePage/AllServicesPage').then((m) => ({ default: m.AllServicesPage })),
-);
-const ServiceDetailPage = lazy(() =>
-  import('./components/ServicePage/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })),
-);
 
 export function App() {
   const route = useRoute();
+  const routeKey = route.page === 'service-detail' ? `${route.page}:${route.service.slug}` : route.page;
+
+  useLayoutEffect(() => {
+    if (typeof window !== 'undefined' && !window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }, [routeKey]);
 
   useEffect(() => {
     const metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -46,7 +49,7 @@ export function App() {
   return (
     <LazyMotion features={domAnimation} strict>
       <Navbar />
-      <main id="main">
+      <main id="main" className="site-main">
         {route.page === 'home' && (
           <>
             <Hero />
@@ -58,16 +61,10 @@ export function App() {
           </>
         )}
 
-        {route.page === 'services' && (
-          <Suspense fallback={null}>
-            <AllServicesPage />
-          </Suspense>
-        )}
+        {route.page === 'services' && <AllServicesPage key="services" />}
 
         {route.page === 'service-detail' && (
-          <Suspense fallback={null}>
-            <ServiceDetailPage service={route.service} />
-          </Suspense>
+          <ServiceDetailPage key={route.service.slug} service={route.service} />
         )}
       </main>
       <Suspense fallback={null}>

@@ -23,9 +23,19 @@ const VIEWBOX: Record<BlobVariant, string> = {
   mini: '0 0 260 250',
 };
 
+const SPARKLE_POS: Record<BlobVariant, { x: number; y: number; scale: number }> = {
+  top: { x: 332, y: 48, scale: 1.1 },
+  right: { x: 32, y: 42, scale: 0.9 },
+  lower: { x: 54, y: 318, scale: 1 },
+  accent: { x: 220, y: 38, scale: 0.85 },
+  mini: { x: 204, y: 34, scale: 0.75 },
+};
+
 export function LiquidBlob({ variant, className = '' }: LiquidBlobProps) {
   const uid = useId().replace(/:/g, '');
   const d = PATHS[variant];
+  const isBackdrop = variant === 'top' || variant === 'lower';
+  const sparkle = SPARKLE_POS[variant];
 
   return (
     <svg
@@ -35,64 +45,50 @@ export function LiquidBlob({ variant, className = '' }: LiquidBlobProps) {
       focusable="false"
     >
       <defs>
-        <radialGradient id={`${uid}-core`} cx="48%" cy="48%" r="54%">
-          <stop offset="0%" stopColor="var(--blob-core)" stopOpacity="0.98" />
-          <stop offset="68%" stopColor="var(--blob-core)" stopOpacity="0.92" />
-          <stop offset="100%" stopColor="var(--blob-core)" stopOpacity="0.15" />
-        </radialGradient>
-
-        <linearGradient id={`${uid}-rim-warm`} x1="10%" y1="15%" x2="88%" y2="85%">
-          <stop offset="0%" stopColor="var(--accent-orange)" stopOpacity="0.95" />
-          <stop offset="35%" stopColor="var(--accent-coral)" stopOpacity="0.55" />
-          <stop offset="65%" stopColor="var(--accent-indigo)" stopOpacity="0.2" />
-          <stop offset="100%" stopColor="var(--accent-blue)" stopOpacity="0.85" />
-        </linearGradient>
-
-        <radialGradient id={`${uid}-fold`} cx="35%" cy="32%" r="48%">
-          <stop offset="0%" stopColor="var(--accent-coral)" stopOpacity="0.45" />
-          <stop offset="55%" stopColor="var(--accent-orange)" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="var(--blob-core)" stopOpacity="0" />
-        </radialGradient>
-
-        <radialGradient id={`${uid}-cool`} cx="72%" cy="68%" r="48%">
-          <stop offset="0%" stopColor="var(--accent-blue)" stopOpacity="0.42" />
-          <stop offset="60%" stopColor="var(--accent-indigo)" stopOpacity="0.15" />
-          <stop offset="100%" stopColor="var(--blob-core)" stopOpacity="0" />
-        </radialGradient>
-
-        <filter id={`${uid}-glow`} x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="12" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
+        <pattern
+          id={`${uid}-dots`}
+          width="10"
+          height="10"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="3" cy="3" r="1.4" fill="var(--ink)" fillOpacity="0.14" />
+        </pattern>
       </defs>
 
-      {/* Outer luminous rim */}
+      {/* Hard neo-brutalist offset shadow */}
       <path
         d={d}
-        fill="none"
-        stroke={`url(#${uid}-rim-warm)`}
-        strokeWidth="12"
-        filter={`url(#${uid}-glow)`}
-        opacity="0.85"
+        transform="translate(8 8)"
+        fill={isBackdrop ? 'var(--orange)' : 'var(--ink)'}
       />
 
-      {/* Glossy volumetric core */}
-      <path d={d} fill={`url(#${uid}-core)`} />
+      {/* Flat poster body */}
+      <path
+        d={d}
+        fill={isBackdrop ? 'var(--paper-2)' : 'var(--orange)'}
+      />
 
-      {/* Internal warm & cool specular folds */}
-      <path d={d} fill={`url(#${uid}-fold)`} />
-      <path d={d} fill={`url(#${uid}-cool)`} />
+      {/* Halftone dot screen on backdrop shapes */}
+      {isBackdrop && <path d={d} fill={`url(#${uid}-dots)`} />}
 
-      {/* Crisp inner specular edge */}
+      {/* Bold hand-inked outline */}
       <path
         d={d}
         fill="none"
-        stroke={`url(#${uid}-rim-warm)`}
-        strokeWidth="2.2"
-        opacity="0.9"
+        stroke="var(--ink)"
+        strokeWidth="2.8"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+
+      {/* 4-point comic sparkle accent */}
+      <path
+        d="M0,-14 Q2,-2 14,0 Q2,2 0,14 Q-2,2 -14,0 Q-2,-2 0,-14 Z"
+        transform={`translate(${sparkle.x} ${sparkle.y}) scale(${sparkle.scale})`}
+        fill={isBackdrop ? 'var(--orange)' : 'var(--paper)'}
+        stroke="var(--ink)"
+        strokeWidth="2"
+        strokeLinejoin="round"
       />
     </svg>
   );

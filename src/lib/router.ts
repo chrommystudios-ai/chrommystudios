@@ -117,7 +117,7 @@ export function navigate(to: string) {
   if (targetHash) {
     scrollToHash(targetHash);
   } else {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
 }
 

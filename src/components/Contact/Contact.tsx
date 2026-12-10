@@ -1,6 +1,5 @@
 import { siteContent } from '../../data/content';
 import { useReveal } from '../../hooks/useReveal';
-import { LiquidBlob } from '../Hero/LiquidBlob';
 import './Contact.css';
 
 export function Contact() {
@@ -17,7 +16,6 @@ export function Contact() {
       <div className="container">
         <div className="contact__panel">
           <div className="contact__left">
-            <LiquidBlob variant="accent" className="contact__blob" />
             <h2 className="contact__heading" id="contact-heading">
               {heading}
             </h2>
