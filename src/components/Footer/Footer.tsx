@@ -1,5 +1,4 @@
 import { siteContent } from '../../data/content';
-import { Link } from '../../router';
 import './Footer.css';
 
 export function Footer() {
@@ -9,21 +8,19 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container footer__top">
         <div className="footer__brand-col">
-          <Link className="footer__brand" href="/">
+          <a className="footer__brand" href="#home">
             <img
               className="footer__logo"
               src={siteContent.logo.src}
               alt={siteContent.logo.alt}
               width={32}
               height={32}
-              loading="lazy"
-              decoding="async"
             />
             <span>{siteContent.companyName}</span>
-          </Link>
+          </a>
           <p className="footer__tagline">{siteContent.footer.tagline}</p>
 
-          <div className="footer__socials" aria-label="Direct contact channels">
+          <div className="footer__socials" aria-label="Social and contact links">
             <a
               className="footer__social-link"
               href={`mailto:${siteContent.contact.details.email}`}
@@ -34,18 +31,30 @@ export function Footer() {
                 <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
               </svg>
             </a>
-            <a
-              className="footer__social-link"
-              href={`tel:${siteContent.contact.details.phone.replace(/[^+\d]/g, '')}`}
-              aria-label="Call Chrommy Studios"
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <a className="footer__social-link" href="#contact" aria-label="X (formerly Twitter)">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
                 <path
-                  d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"
+                  d="M4 4l6.5 8.5L4.3 20h2.1l5.1-5.8L16 20h4l-6.8-9L19 4h-2.1l-4.7 5.3L8 4H4Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
+            <a className="footer__social-link" href="#contact" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.7" />
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.7" />
+                <circle cx="17.3" cy="6.7" r="1" fill="currentColor" />
+              </svg>
+            </a>
+            <a className="footer__social-link" href="#contact" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" strokeWidth="1.7" />
+                <path
+                  d="M8 10.5v6M8 7.5v.5M12 16.5v-3.5a2.2 2.2 0 0 1 4.4 0v3.5"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.7"
-                  strokeLinejoin="round"
+                  strokeLinecap="round"
                 />
               </svg>
             </a>
@@ -55,24 +64,15 @@ export function Footer() {
         <nav className="footer__columns" aria-label="Footer navigation">
           {siteContent.footer.columns.map((col) => (
             <div key={col.heading} className="footer__col">
-              <h2 className="footer__col-heading">{col.heading}</h2>
+              <h3 className="footer__col-heading">{col.heading}</h3>
               <ul className="footer__col-list">
-                {col.links.map((link) => {
-                  const isExternalOrProtocol = /^(mailto:|tel:|https?:)/i.test(link.href);
-                  return (
-                    <li key={link.label}>
-                      {isExternalOrProtocol ? (
-                        <a className="footer__link" href={link.href}>
-                          {link.label}
-                        </a>
-                      ) : (
-                        <Link className="footer__link" href={link.href}>
-                          {link.label}
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <a className="footer__link" href={link.href}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
@@ -80,7 +80,7 @@ export function Footer() {
       </div>
 
       <p className="footer__copy">
-        © {year} {siteContent.companyName}. Based in Coimbatore, Tamil Nadu, India.
+        © {year} {siteContent.companyName}.
       </p>
 
       <div className="footer__visual" aria-hidden="true">

@@ -33,7 +33,6 @@ export interface BlurTextProps {
   fromColor?: string;
   focusOnHover?: boolean;
   as?: WrapperTag;
-  decorative?: boolean;
 }
 
 const AXES: Record<Direction, readonly ['x' | 'y', 1 | -1]> = {
@@ -238,7 +237,6 @@ export function BlurText({
   fromColor,
   focusOnHover = false,
   as: Tag = 'p',
-  decorative = false,
 }: BlurTextProps) {
   const ref = useRef<HTMLParagraphElement & HTMLSpanElement & HTMLHeadingElement>(null);
   const [phase, setPhase] = useState<Phase>(() => startPhase(trigger));
@@ -422,12 +420,11 @@ export function BlurText({
       <Tag
         ref={ref}
         className={className}
-        aria-hidden={decorative ? true : undefined}
         style={{ display: 'flex', flexWrap: 'wrap', color, cursor: trigger === 'click' ? 'pointer' : undefined }}
         onPointerEnter={trigger === 'hover' ? handleEnter : undefined}
         onClick={trigger === 'click' ? replay : undefined}
       >
-        {!decorative && <span style={SR_ONLY}>{text}</span>}
+        <span style={SR_ONLY}>{text}</span>
         {groups.map((indices, w) => (
           <span
             key={`word-${w}`}

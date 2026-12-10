@@ -1,4 +1,4 @@
-import { m, MotionConfig, type Transition, type Variants } from 'motion/react';
+import { AnimatePresence, m, MotionConfig, type Transition, type Variants } from 'motion/react';
 import type React from 'react';
 
 export type TextRevealPreset = 'blur' | 'fade-in-blur' | 'scale' | 'fade' | 'slide';
@@ -133,7 +133,7 @@ function SegmentItem({
         {segment}
       </m.span>
     ) : per === 'word' ? (
-      <m.span style={INLINE_PRE_STYLE} variants={variants}>
+      <m.span aria-hidden="true" style={INLINE_PRE_STYLE} variants={variants}>
         {segment}
       </m.span>
     ) : (
@@ -209,28 +209,32 @@ export function TextReveal({
 
   return (
     <MotionConfig reducedMotion="user">
-      <MotionTag
-        id={id}
-        animate={trigger ? 'visible' : 'hidden'}
-        className={className}
-        exit="exit"
-        initial="hidden"
-        onAnimationComplete={onAnimationComplete}
-        onAnimationStart={onAnimationStart}
-        style={style}
-        variants={computedVariants.container}
-      >
-        {per === 'char' ? <span style={SR_ONLY_STYLE}>{children}</span> : null}
-        {segments.map((segment, index) => (
-          <SegmentItem
-            key={`${per}-${index}-${segment}`}
-            per={per}
-            segment={segment}
-            variants={computedVariants.item}
-            wrapperClassName={segmentWrapperClassName}
-          />
-        ))}
-      </MotionTag>
+      <AnimatePresence mode="popLayout">
+        {trigger && (
+          <MotionTag
+            id={id}
+            animate="visible"
+            className={className}
+            exit="exit"
+            initial="hidden"
+            onAnimationComplete={onAnimationComplete}
+            onAnimationStart={onAnimationStart}
+            style={style}
+            variants={computedVariants.container}
+          >
+            {per !== 'line' ? <span style={SR_ONLY_STYLE}>{children}</span> : null}
+            {segments.map((segment, index) => (
+              <SegmentItem
+                key={`${per}-${index}-${segment}`}
+                per={per}
+                segment={segment}
+                variants={computedVariants.item}
+                wrapperClassName={segmentWrapperClassName}
+              />
+            ))}
+          </MotionTag>
+        )}
+      </AnimatePresence>
     </MotionConfig>
   );
 }

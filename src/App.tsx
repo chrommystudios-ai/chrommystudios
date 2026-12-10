@@ -1,55 +1,31 @@
 import { domAnimation, LazyMotion } from 'motion/react';
-import { useEffect } from 'react';
-import { Footer } from './components/Footer/Footer';
+import { lazy, Suspense } from 'react';
+import { Hero } from './components/Hero/Hero';
 import { Navbar } from './components/Navbar/Navbar';
-import { syncDocumentSeo } from './data/seo';
-import { AboutPage } from './pages/AboutPage';
-import { AdGenerationPage } from './pages/AdGenerationPage';
-import { ContactPage } from './pages/ContactPage';
-import { HomePage } from './pages/HomePage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { WebDevelopmentPage } from './pages/WebDevelopmentPage';
-import { useRouter } from './lib/router';
-import { RouterProvider } from './router';
 
-function AppShell() {
-  const { path } = useRouter();
+const About = lazy(() => import('./components/About/About').then((m) => ({ default: m.About })));
+const Services = lazy(() => import('./components/Services/Services').then((m) => ({ default: m.Services })));
+const Process = lazy(() => import('./components/Process/Process').then((m) => ({ default: m.Process })));
+const Contact = lazy(() => import('./components/Contact/Contact').then((m) => ({ default: m.Contact })));
+const Footer = lazy(() => import('./components/Footer/Footer').then((m) => ({ default: m.Footer })));
 
-  useEffect(() => {
-    syncDocumentSeo(path);
-  }, [path]);
-
-  const renderPage = () => {
-    switch (path) {
-      case '/':
-        return <HomePage />;
-      case '/web-development/':
-        return <WebDevelopmentPage />;
-      case '/ad-generation/':
-        return <AdGenerationPage />;
-      case '/about/':
-        return <AboutPage />;
-      case '/contact/':
-        return <ContactPage />;
-      default:
-        return <NotFoundPage />;
-    }
-  };
-
+export function App() {
   return (
     <LazyMotion features={domAnimation} strict>
       <Navbar />
-      <main id="main">{renderPage()}</main>
-      <Footer />
+      <main id="main">
+        <Hero />
+        <Suspense fallback={null}>
+          <About />
+          <Services />
+          <Process />
+          <Contact />
+        </Suspense>
+      </main>
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </LazyMotion>
-  );
-}
-
-export function App({ initialPath = '/' }: { initialPath?: string }) {
-  return (
-    <RouterProvider initialPath={initialPath}>
-      <AppShell />
-    </RouterProvider>
   );
 }
 

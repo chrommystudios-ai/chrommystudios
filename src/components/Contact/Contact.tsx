@@ -1,6 +1,5 @@
 import { siteContent } from '../../data/content';
 import { useReveal } from '../../hooks/useReveal';
-import { Link } from '../../router';
 import { LiquidBlob } from '../Hero/LiquidBlob';
 import './Contact.css';
 
@@ -77,27 +76,6 @@ export function Contact() {
                 <a className="contact__value contact__link" href={`mailto:${details.email}`}>
                   {details.email}
                 </a>
-              </div>
-            </div>
-
-            <div className="contact__item">
-              <span className="contact__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22">
-                  <path
-                    d="M5 12h14m-6-6 6 6-6 6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-              <div className="contact__meta">
-                <span className="contact__label">Project Inquiry</span>
-                <Link className="contact__value contact__link" href="/contact/">
-                  Prepare a project brief
-                </Link>
               </div>
             </div>
           </div>

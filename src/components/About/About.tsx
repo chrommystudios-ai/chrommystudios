@@ -1,6 +1,5 @@
 import { siteContent } from '../../data/content';
 import { useReveal } from '../../hooks/useReveal';
-import { Link } from '../../router';
 import { TextReveal } from '../ui/text-reveal';
 import './About.css';
 
@@ -32,9 +31,9 @@ export function About() {
             {headline}
           </TextReveal>
 
-          <Link className="about__cta" href={ctaHref}>
+          <a className="about__cta" href={ctaHref}>
             {ctaLabel}
-          </Link>
+          </a>
         </div>
       </div>
     </section>

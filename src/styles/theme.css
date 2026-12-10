@@ -142,26 +142,6 @@ p {
   transform: translateY(0);
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.no-js-fallback .reveal,
-.no-js-fallback .hero__title *,
-.no-js-fallback .about__headline *,
-.no-js-fallback .process-step {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;

@@ -1,33 +1,26 @@
 import { AnimatePresence, m, MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { siteContent } from '../../data/content';
-import { useRouter } from '../../lib/router';
-import { Link } from '../../router';
 import { MenuToggleIcon } from '../ui/menu-toggle-icon';
 import './Navbar.css';
 
 export function Navbar() {
-  const { path } = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>(siteContent.navLinks[0]?.href ?? '#home');
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
   const tabRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const shouldAnimateRef = useRef(false);
-
-  const activeHref = siteContent.navLinks.some((link) => link.href === path) ? path : '';
+  const scrollLockRef = useRef(false);
+  const scrollTimerRef = useRef<number>(0);
 
   const movePill = useCallback((href: string, animate: boolean) => {
     const pill = pillRef.current;
-    const tab = href ? tabRefs.current[href] : undefined;
-    if (!pill) return;
-    if (!tab) {
-      pill.style.opacity = '0';
-      return;
-    }
+    const tab = tabRefs.current[href];
+    if (!pill || !tab) return;
 
-    pill.style.opacity = '1';
     if (!animate) {
       const prev = pill.style.transition;
       pill.style.transition = 'none';
@@ -54,6 +47,68 @@ export function Navbar() {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, [activeHref, movePill]);
+
+  useEffect(() => {
+    const observed = new Set<HTMLElement>();
+
+    const unlockScroll = () => {
+      scrollLockRef.current = false;
+      window.clearTimeout(scrollTimerRef.current);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (scrollLockRef.current) return;
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) {
+          setActiveHref(`#${visible.target.id}`);
+        }
+      },
+      { rootMargin: '-35% 0px -50% 0px', threshold: [0.1, 0.25, 0.5] },
+    );
+
+    const observeSections = () => {
+      let allFound = true;
+      for (const link of siteContent.navLinks) {
+        const el = document.querySelector<HTMLElement>(link.href);
+        if (el) {
+          if (!observed.has(el)) {
+            observed.add(el);
+            observer.observe(el);
+          }
+        } else {
+          allFound = false;
+        }
+      }
+      return allFound;
+    };
+
+    let mutObserver: MutationObserver | undefined;
+    if (!observeSections()) {
+      const mainEl = document.getElementById('main') ?? document.body;
+      mutObserver = new MutationObserver(() => {
+        if (observeSections()) {
+          mutObserver?.disconnect();
+        }
+      });
+      mutObserver.observe(mainEl, { childList: true, subtree: true });
+    }
+
+    window.addEventListener('scrollend', unlockScroll);
+    window.addEventListener('wheel', unlockScroll, { passive: true });
+    window.addEventListener('touchstart', unlockScroll, { passive: true });
+
+    return () => {
+      mutObserver?.disconnect();
+      observer.disconnect();
+      window.removeEventListener('scrollend', unlockScroll);
+      window.removeEventListener('wheel', unlockScroll);
+      window.removeEventListener('touchstart', unlockScroll);
+      window.clearTimeout(scrollTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -95,21 +150,29 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const closeMenu = () => setMenuOpen(false);
+  const handleLinkClick = (href?: string) => {
+    if (href) {
+      scrollLockRef.current = true;
+      window.clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = window.setTimeout(() => {
+        scrollLockRef.current = false;
+      }, 900);
+      setActiveHref(href);
+    }
+    setMenuOpen(false);
+  };
 
   return (
     <MotionConfig reducedMotion="user">
       <header ref={headerRef} className="site-header">
         <div className="container nav-bar">
-          <Link className="nav-brand-pill" href="/" onClick={closeMenu}>
+          <a className="nav-brand-pill" href="#home" onClick={() => handleLinkClick('#home')}>
             <m.img
               className="nav-brand__logo"
               src={siteContent.logo.src}
               alt={siteContent.logo.alt}
               width={38}
               height={38}
-              decoding="async"
-              fetchPriority="high"
               initial={{ opacity: 0, scale: 0.7, rotate: -35 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -122,7 +185,7 @@ export function Navbar() {
             >
               {siteContent.companyName}
             </m.span>
-          </Link>
+          </a>
 
           <m.nav
             className="nav-pill"
@@ -135,7 +198,7 @@ export function Navbar() {
             {siteContent.navLinks.map((link) => {
               const isActive = activeHref === link.href;
               return (
-                <Link
+                <a
                   key={link.href}
                   ref={(el) => {
                     tabRefs.current[link.href] = el;
@@ -144,10 +207,10 @@ export function Navbar() {
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
                   data-active={isActive ? 'true' : 'false'}
-                  onClick={closeMenu}
+                  onClick={() => handleLinkClick(link.href)}
                 >
                   {link.label}
-                </Link>
+                </a>
               );
             })}
           </m.nav>
@@ -158,9 +221,9 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Link className="nav-cta" href={siteContent.navCta.href} onClick={closeMenu}>
+            <a className="nav-cta" href={siteContent.navCta.href} onClick={() => handleLinkClick('#contact')}>
               {siteContent.navCta.label}
-            </Link>
+            </a>
 
             <button
               ref={menuButtonRef}
@@ -190,25 +253,21 @@ export function Navbar() {
             >
               <div className="mobile-nav__panel">
                 {siteContent.navLinks.map((link, index) => (
-                  <m.div
+                  <m.a
                     key={link.href}
+                    className="mobile-nav__link"
+                    href={link.href}
+                    onClick={() => handleLinkClick(link.href)}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.22, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <Link
-                      className="mobile-nav__link"
-                      href={link.href}
-                      aria-current={activeHref === link.href ? 'page' : undefined}
-                      onClick={closeMenu}
-                    >
-                      {link.label}
-                    </Link>
-                  </m.div>
+                    {link.label}
+                  </m.a>
                 ))}
-                <Link className="mobile-nav__cta" href={siteContent.navCta.href} onClick={closeMenu}>
+                <a className="mobile-nav__cta" href={siteContent.navCta.href} onClick={() => handleLinkClick('#contact')}>
                   {siteContent.navCta.label}
-                </Link>
+                </a>
               </div>
             </m.nav>
           )}
