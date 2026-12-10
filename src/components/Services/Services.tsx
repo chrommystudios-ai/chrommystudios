@@ -1,9 +1,10 @@
 import { siteContent } from '../../data/content';
 import { useReveal } from '../../hooks/useReveal';
+import { navigate } from '../../lib/router';
 import './Services.css';
 
 export function Services() {
-  const { heading, intro, items } = siteContent.services;
+  const { heading, intro, items, allServicesPath } = siteContent.services;
   const { ref, visible } = useReveal<HTMLElement>();
 
   return (
@@ -40,9 +41,39 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
+
+                <div className="service-card__footer">
+                  <a
+                    className="service-card__link"
+                    href={service.path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(service.path);
+                    }}
+                  >
+                    <span>Explore {service.title}</span>
+                    <span className="service-card__arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                </div>
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="services__actions">
+          <a
+            className="services__all-link"
+            href={allServicesPath}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate(allServicesPath);
+            }}
+          >
+            <span>View all services</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>

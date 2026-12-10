@@ -1,12 +1,25 @@
 import { AnimatePresence, m, MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { siteContent } from '../../data/content';
+import { navigate, useRoute } from '../../lib/router';
 import { MenuToggleIcon } from '../ui/menu-toggle-icon';
 import './Navbar.css';
 
 export function Navbar() {
+  const route = useRoute();
+  const isHomePage = route.page === 'home';
+  const servicesNavHref =
+    siteContent.navLinks.find((link) => link.sectionId === 'services')?.href ?? '/#services';
+
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeHref, setActiveHref] = useState<string>(siteContent.navLinks[0]?.href ?? '#home');
+  const [scrollActiveHref, setScrollActiveHref] = useState<string>(() => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const matching = siteContent.navLinks.find((link) => link.href.endsWith(window.location.hash));
+      if (matching) return matching.href;
+    }
+    return siteContent.navLinks[0]?.href ?? '/#home';
+  });
+  const activeHref = isHomePage ? scrollActiveHref : servicesNavHref;
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLElement>(null);
@@ -49,6 +62,8 @@ export function Navbar() {
   }, [activeHref, movePill]);
 
   useEffect(() => {
+    if (!isHomePage) return undefined;
+
     const observed = new Set<HTMLElement>();
 
     const unlockScroll = () => {
@@ -63,7 +78,10 @@ export function Navbar() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible?.target.id) {
-          setActiveHref(`#${visible.target.id}`);
+          const matching = siteContent.navLinks.find((link) => link.sectionId === visible.target.id);
+          if (matching) {
+            setScrollActiveHref(matching.href);
+          }
         }
       },
       { rootMargin: '-35% 0px -50% 0px', threshold: [0.1, 0.25, 0.5] },
@@ -72,7 +90,7 @@ export function Navbar() {
     const observeSections = () => {
       let allFound = true;
       for (const link of siteContent.navLinks) {
-        const el = document.querySelector<HTMLElement>(link.href);
+        const el = document.getElementById(link.sectionId);
         if (el) {
           if (!observed.has(el)) {
             observed.add(el);
@@ -108,7 +126,7 @@ export function Navbar() {
       window.removeEventListener('touchstart', unlockScroll);
       window.clearTimeout(scrollTimerRef.current);
     };
-  }, []);
+  }, [isHomePage]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -150,23 +168,33 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const handleLinkClick = (href?: string) => {
-    if (href) {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, navHref?: string) => {
+    e.preventDefault();
+    if (navHref) {
       scrollLockRef.current = true;
       window.clearTimeout(scrollTimerRef.current);
       scrollTimerRef.current = window.setTimeout(() => {
         scrollLockRef.current = false;
       }, 900);
-      setActiveHref(href);
+      setScrollActiveHref(navHref);
     }
     setMenuOpen(false);
+    navigate(href);
   };
+
+  const contactNavHref =
+    siteContent.navLinks.find((link) => link.sectionId === 'contact')?.href ?? '/#contact';
+  const homeNavHref = siteContent.navLinks[0]?.href ?? '/#home';
 
   return (
     <MotionConfig reducedMotion="user">
       <header ref={headerRef} className="site-header">
         <div className="container nav-bar">
-          <a className="nav-brand-pill" href="#home" onClick={() => handleLinkClick('#home')}>
+          <a
+            className="nav-brand-pill"
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/', homeNavHref)}
+          >
             <m.img
               className="nav-brand__logo"
               src={siteContent.logo.src}
@@ -207,7 +235,7 @@ export function Navbar() {
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
                   data-active={isActive ? 'true' : 'false'}
-                  onClick={() => handleLinkClick(link.href)}
+                  onClick={(e) => handleLinkClick(e, link.href, link.href)}
                 >
                   {link.label}
                 </a>
@@ -221,7 +249,11 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
           >
-            <a className="nav-cta" href={siteContent.navCta.href} onClick={() => handleLinkClick('#contact')}>
+            <a
+              className="nav-cta"
+              href="/#contact"
+              onClick={(e) => handleLinkClick(e, '/#contact', contactNavHref)}
+            >
               {siteContent.navCta.label}
             </a>
 
@@ -257,7 +289,7 @@ export function Navbar() {
                     key={link.href}
                     className="mobile-nav__link"
                     href={link.href}
-                    onClick={() => handleLinkClick(link.href)}
+                    onClick={(e) => handleLinkClick(e, link.href, link.href)}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.22, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
@@ -265,7 +297,11 @@ export function Navbar() {
                     {link.label}
                   </m.a>
                 ))}
-                <a className="mobile-nav__cta" href={siteContent.navCta.href} onClick={() => handleLinkClick('#contact')}>
+                <a
+                  className="mobile-nav__cta"
+                  href="/#contact"
+                  onClick={(e) => handleLinkClick(e, '/#contact', contactNavHref)}
+                >
                   {siteContent.navCta.label}
                 </a>
               </div>

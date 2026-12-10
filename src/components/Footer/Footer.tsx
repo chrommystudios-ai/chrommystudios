@@ -1,14 +1,26 @@
 import { siteContent } from '../../data/content';
+import { navigate } from '../../lib/router';
 import './Footer.css';
 
 export function Footer() {
   const year = new Date().getFullYear();
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('/')) {
+      e.preventDefault();
+      navigate(href);
+    }
+  };
+
   return (
     <footer className="site-footer">
       <div className="container footer__top">
         <div className="footer__brand-col">
-          <a className="footer__brand" href="#home">
+          <a
+            className="footer__brand"
+            href="/#home"
+            onClick={(e) => handleNavClick(e, '/#home')}
+          >
             <img
               className="footer__logo"
               src={siteContent.logo.src}
@@ -31,7 +43,12 @@ export function Footer() {
                 <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
               </svg>
             </a>
-            <a className="footer__social-link" href="#contact" aria-label="X (formerly Twitter)">
+            <a
+              className="footer__social-link"
+              href="/#contact"
+              aria-label="X (formerly Twitter)"
+              onClick={(e) => handleNavClick(e, '/#contact')}
+            >
               <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
                 <path
                   d="M4 4l6.5 8.5L4.3 20h2.1l5.1-5.8L16 20h4l-6.8-9L19 4h-2.1l-4.7 5.3L8 4H4Z"
@@ -39,14 +56,24 @@ export function Footer() {
                 />
               </svg>
             </a>
-            <a className="footer__social-link" href="#contact" aria-label="Instagram">
+            <a
+              className="footer__social-link"
+              href="/#contact"
+              aria-label="Instagram"
+              onClick={(e) => handleNavClick(e, '/#contact')}
+            >
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.7" />
                 <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.7" />
                 <circle cx="17.3" cy="6.7" r="1" fill="currentColor" />
               </svg>
             </a>
-            <a className="footer__social-link" href="#contact" aria-label="LinkedIn">
+            <a
+              className="footer__social-link"
+              href="/#contact"
+              aria-label="LinkedIn"
+              onClick={(e) => handleNavClick(e, '/#contact')}
+            >
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" strokeWidth="1.7" />
                 <path
@@ -68,7 +95,11 @@ export function Footer() {
               <ul className="footer__col-list">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <a className="footer__link" href={link.href}>
+                    <a
+                      className="footer__link"
+                      href={link.href}
+                      onClick={(e) => handleNavClick(e, link.href)}
+                    >
                       {link.label}
                     </a>
                   </li>
