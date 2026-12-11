@@ -2,6 +2,7 @@ import { m, MotionConfig } from 'motion/react';
 import { siteContent, type ServiceItem } from '../../data/content';
 import { navigate } from '../../lib/router';
 import { Process } from '../Process/Process';
+import { WebsitePricing } from '../WebsitePricing/WebsitePricing';
 import './ServicePage.css';
 
 interface ServiceDetailPageProps {
@@ -134,6 +135,73 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
             </m.div>
           </div>
 
+          {service.id === 'web' && <WebsitePricing embedded />}
+
+          {service.pricing && (
+            <section className="service-pricing" aria-labelledby="service-pricing-heading">
+              <m.div
+                className="service-pricing__header"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, ease: EASE }}
+              >
+                <h2 className="service-pricing__title" id="service-pricing-heading">
+                  {service.pricing.heading}
+                </h2>
+                <p className="service-pricing__intro">{service.pricing.intro}</p>
+              </m.div>
+
+              <div
+                className={`service-pricing__grid${
+                  service.pricing.tiers.length === 3 ? ' service-pricing__grid--3' : ''
+                }`}
+              >
+                {service.pricing.tiers.map((tier, index) => (
+                  <m.article
+                    key={tier.id}
+                    className={`pricing-card${tier.featured ? ' pricing-card--featured' : ''}`}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: index * 0.06, ease: EASE }}
+                  >
+                    <span className="pricing-card__badge">{tier.badge}</span>
+                    <h3 className="pricing-card__title">{tier.title}</h3>
+
+                    <div className="pricing-card__price-row">
+                      <span className="pricing-card__price">{tier.price}</span>
+                      <span className="pricing-card__unit">{tier.unit}</span>
+                    </div>
+
+                    <p className="pricing-card__desc">{tier.description}</p>
+
+                    <ul className="pricing-card__list" aria-label={`${tier.title} features`}>
+                      {tier.features.map((feature) => (
+                        <li key={feature} className="pricing-card__item">
+                          <span className="pricing-card__dot" aria-hidden="true" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <a
+                      className="pricing-card__cta"
+                      href="/#contact"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate('/#contact');
+                      }}
+                    >
+                      <span>Choose Plan</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </m.article>
+                ))}
+              </div>
+            </section>
+          )}
+
           <div className="service-highlights">
             <m.h2
               className="service-highlights__title"
@@ -247,19 +315,21 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
               </a>
             </div>
 
-            {otherServices.map((other) => (
-              <a
-                key={other.id}
-                className="service-switcher__link"
-                href={other.path}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate(other.path);
-                }}
-              >
-                Next: {other.title} →
-              </a>
-            ))}
+            <div className="service-switcher__quick">
+              {otherServices.map((other) => (
+                <a
+                  key={other.id}
+                  className="service-switcher__link"
+                  href={other.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(other.path);
+                  }}
+                >
+                  Next: {other.title} →
+                </a>
+              ))}
+            </div>
           </m.nav>
         </div>
       </section>

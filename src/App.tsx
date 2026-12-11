@@ -4,7 +4,9 @@ import { Hero } from './components/Hero/Hero';
 import { Navbar } from './components/Navbar/Navbar';
 import { AllServicesPage } from './components/ServicePage/AllServicesPage';
 import { ServiceDetailPage } from './components/ServicePage/ServiceDetailPage';
+import { WebsitePricing } from './components/WebsitePricing/WebsitePricing';
 import { useRoute } from './lib/router';
+import { applyPageSeo } from './lib/seo';
 
 const About = lazy(() => import('./components/About/About').then((m) => ({ default: m.About })));
 const Services = lazy(() => import('./components/Services/Services').then((m) => ({ default: m.Services })));
@@ -14,6 +16,12 @@ const Footer = lazy(() => import('./components/Footer/Footer').then((m) => ({ de
 export function App() {
   const route = useRoute();
   const routeKey = route.page === 'service-detail' ? `${route.page}:${route.service.slug}` : route.page;
+  const routePath =
+    route.page === 'services'
+      ? '/services'
+      : route.page === 'service-detail'
+        ? route.service.path
+        : '/';
 
   useLayoutEffect(() => {
     if (typeof window !== 'undefined' && !window.location.hash) {
@@ -22,29 +30,8 @@ export function App() {
   }, [routeKey]);
 
   useEffect(() => {
-    const metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-
-    if (route.page === 'services') {
-      document.title = 'Services — Chrommy Studios';
-      if (metaDesc) {
-        metaDesc.content = 'Explore Web Development and Poster Design services by Chrommy Studios.';
-      }
-      return;
-    }
-
-    if (route.page === 'service-detail') {
-      document.title = `${route.service.title} — Chrommy Studios`;
-      if (metaDesc) {
-        metaDesc.content = route.service.description;
-      }
-      return;
-    }
-
-    document.title = 'Chrommy Studios';
-    if (metaDesc) {
-      metaDesc.content = 'Chrommy Studios — Web Development and Poster Design.';
-    }
-  }, [route]);
+    applyPageSeo(routePath);
+  }, [routePath]);
 
   return (
     <LazyMotion features={domAnimation} strict>
@@ -56,6 +43,7 @@ export function App() {
             <Suspense fallback={null}>
               <About />
               <Services />
+              <WebsitePricing />
               <Contact />
             </Suspense>
           </>

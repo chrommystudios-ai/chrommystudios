@@ -222,8 +222,9 @@ export function Navbar() {
               className="nav-brand__logo"
               src={siteContent.logo.src}
               alt={siteContent.logo.alt}
-              width={38}
-              height={38}
+              width={34}
+              height={34}
+              decoding="async"
               initial={{ opacity: 0, scale: 0.7, rotate: -35 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}

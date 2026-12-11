@@ -91,6 +91,11 @@ export function AllServicesPage() {
 
                   <div className="all-service-panel__footer">
                     <span className="all-service-panel__turnaround">Typical timeline: {service.turnaround}</span>
+                    {service.pricing ? (
+                      <span className="all-service-panel__pricing">{service.pricing.summary}</span>
+                    ) : service.id === 'web' ? (
+                      <span className="all-service-panel__pricing">{siteContent.webPricing.summary}</span>
+                    ) : null}
                   </div>
                 </div>
               </m.article>

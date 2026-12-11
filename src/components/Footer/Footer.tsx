@@ -124,8 +124,10 @@ export function Footer() {
               className="footer__logo"
               src={siteContent.logo.src}
               alt={siteContent.logo.alt}
-              width={32}
-              height={32}
+              width={38}
+              height={38}
+              loading="lazy"
+              decoding="async"
             />
             <span>{siteContent.companyName}</span>
           </a>
