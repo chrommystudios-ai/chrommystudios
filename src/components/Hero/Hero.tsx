@@ -50,27 +50,27 @@ export function Hero() {
 
               <m.span
                 className="hero__line"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: EASE }}
+                initial={{ y: 14 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.45, ease: EASE }}
               >
                 {line1}
               </m.span>
 
               <m.span
                 className="hero__line"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
+                initial={{ y: 14 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.45, delay: 0.06, ease: EASE }}
               >
                 {line2}
               </m.span>
 
               <m.span
                 className="hero__line hero__line--final"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.16, ease: EASE }}
+                initial={{ y: 14 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.45, delay: 0.12, ease: EASE }}
               >
                 <span className="hero__highlight-wrap">
                   <m.span
@@ -78,7 +78,7 @@ export function Hero() {
                     aria-hidden="true"
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
-                    transition={{ duration: 0.4, delay: 0.24, ease: EASE }}
+                    transition={{ duration: 0.4, delay: 0.18, ease: EASE }}
                   />
                   <span className="hero__highlight-text">{highlightWord}</span>
                 </span>
@@ -88,9 +88,9 @@ export function Hero() {
 
             <m.p
               className="hero__sub"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.24, ease: EASE }}
+              initial={{ y: 12 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.45, delay: 0.18, ease: EASE }}
             >
               {sideCaption}
             </m.p>

@@ -573,7 +573,7 @@ export const siteContent = {
         links: [
           { label: 'Home', href: '/#home' },
           { label: 'About', href: '/#about' },
-          { label: 'Services', href: '/services' },
+          { label: 'Services', href: '/#services' },
           { label: 'Contact', href: '/#contact' },
         ],
       },

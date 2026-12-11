@@ -1,0 +1,17 @@
+# CHROMMY STUDIOS
+
+> Custom Web Development and Creative Digital Services in Coimbatore, Tamil Nadu, India.
+
+## Pages
+
+- [Home](https://chrommystudios.in/): Studio overview, capabilities, website pricing packages, and contact information.
+- [Services](https://chrommystudios.in/services): Overview of all creative and digital services offered by CHROMMY STUDIOS.
+- [Web Development](https://chrommystudios.in/services/web-development): Custom websites starting at ₹4,999 (Basic) and ₹9,999 (Premium).
+- [Poster Design](https://chrommystudios.in/services/poster-design): Print and digital poster design starting at ₹199 per poster and monthly packages from ₹1,499.
+- [AI Ad Generation](https://chrommystudios.in/services/ai-ad-generation): Cinematic 10s (₹299), 20s (₹599), and 30s (₹899) AI video ads.
+
+## Contact
+
+- Email: chrommystudios@gmail.com
+- Phone: +91 80724 82840
+- Location: Coimbatore, Tamil Nadu, India

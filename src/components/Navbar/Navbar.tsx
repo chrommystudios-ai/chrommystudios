@@ -34,16 +34,20 @@ export function Navbar() {
     const tab = tabRefs.current[href];
     if (!pill || !tab) return;
 
+    const left = tab.offsetLeft;
+    const width = tab.offsetWidth;
+
     if (!animate) {
       const prev = pill.style.transition;
       pill.style.transition = 'none';
-      pill.style.transform = `translateX(${tab.offsetLeft}px)`;
-      pill.style.width = `${tab.offsetWidth}px`;
-      void pill.offsetWidth;
-      pill.style.transition = prev;
+      pill.style.transform = `translateX(${left}px)`;
+      pill.style.width = `${width}px`;
+      requestAnimationFrame(() => {
+        pill.style.transition = prev;
+      });
     } else {
-      pill.style.transform = `translateX(${tab.offsetLeft}px)`;
-      pill.style.width = `${tab.offsetWidth}px`;
+      pill.style.transform = `translateX(${left}px)`;
+      pill.style.width = `${width}px`;
     }
   }, []);
 

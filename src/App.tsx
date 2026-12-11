@@ -2,16 +2,22 @@ import { domAnimation, LazyMotion } from 'motion/react';
 import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
 import { Hero } from './components/Hero/Hero';
 import { Navbar } from './components/Navbar/Navbar';
-import { AllServicesPage } from './components/ServicePage/AllServicesPage';
-import { ServiceDetailPage } from './components/ServicePage/ServiceDetailPage';
-import { WebsitePricing } from './components/WebsitePricing/WebsitePricing';
 import { useRoute } from './lib/router';
 import { applyPageSeo } from './lib/seo';
 
 const About = lazy(() => import('./components/About/About').then((m) => ({ default: m.About })));
 const Services = lazy(() => import('./components/Services/Services').then((m) => ({ default: m.Services })));
+const WebsitePricing = lazy(() =>
+  import('./components/WebsitePricing/WebsitePricing').then((m) => ({ default: m.WebsitePricing })),
+);
 const Contact = lazy(() => import('./components/Contact/Contact').then((m) => ({ default: m.Contact })));
 const Footer = lazy(() => import('./components/Footer/Footer').then((m) => ({ default: m.Footer })));
+const AllServicesPage = lazy(() =>
+  import('./components/ServicePage/AllServicesPage').then((m) => ({ default: m.AllServicesPage })),
+);
+const ServiceDetailPage = lazy(() =>
+  import('./components/ServicePage/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })),
+);
 
 export function App() {
   const route = useRoute();
@@ -49,10 +55,16 @@ export function App() {
           </>
         )}
 
-        {route.page === 'services' && <AllServicesPage key="services" />}
+        {route.page === 'services' && (
+          <Suspense fallback={<div className="site-main" aria-hidden="true" />}>
+            <AllServicesPage key="services" />
+          </Suspense>
+        )}
 
         {route.page === 'service-detail' && (
-          <ServiceDetailPage key={route.service.slug} service={route.service} />
+          <Suspense fallback={<div className="site-main" aria-hidden="true" />}>
+            <ServiceDetailPage key={route.service.slug} service={route.service} />
+          </Suspense>
         )}
       </main>
       <Suspense fallback={null}>
