@@ -553,7 +553,7 @@ export const siteContent = {
     details: {
       location: 'Remote · Worldwide',
       phone: '+91 80724 82840',
-      email: 'chrommystudios@gmail.com',
+      email: 'hello@chrommystudios.in',
     },
   },
   footer: {
@@ -581,7 +581,7 @@ export const siteContent = {
         heading: 'Connect',
         links: [
           { label: 'Start a Project', href: '/#contact' },
-          { label: 'Email Us', href: 'mailto:chrommystudios@gmail.com' },
+          { label: 'Email Us', href: 'mailto:hello@chrommystudios.in' },
         ],
       },
     ],

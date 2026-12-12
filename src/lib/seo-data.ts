@@ -56,7 +56,7 @@ export const ORGANIZATION_JSON_LD = {
   logo: `${SITE_URL}/logo.webp`,
   image: OG_IMAGE_URL,
   description: 'Custom Web Development and Creative Digital Services.',
-  email: 'chrommystudios@gmail.com',
+  email: 'hello@chrommystudios.in',
   telephone: '+91-80724-82840',
   address: {
     '@type': 'PostalAddress',

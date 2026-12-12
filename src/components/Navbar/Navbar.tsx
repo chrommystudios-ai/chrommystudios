@@ -12,6 +12,7 @@ export function Navbar() {
     siteContent.navLinks.find((link) => link.sectionId === 'services')?.href ?? '/#services';
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [scrollActiveHref, setScrollActiveHref] = useState<string>(() => {
     if (typeof window !== 'undefined' && window.location.hash) {
       const matching = siteContent.navLinks.find((link) => link.href.endsWith(window.location.hash));
@@ -155,18 +156,24 @@ export function Navbar() {
     };
   }, [isHomePage]);
 
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    setServicesOpen(false);
+  }, []);
+
   useEffect(() => {
     if (!menuOpen) return;
 
-    const focusables = mobileNavRef.current?.querySelectorAll<HTMLElement>('a, button');
-    focusables?.[0]?.focus();
+    const initialFocusables = mobileNavRef.current?.querySelectorAll<HTMLElement>('a, button');
+    initialFocusables?.[0]?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setMenuOpen(false);
+        closeMenu();
         menuButtonRef.current?.focus();
         return;
       }
+      const focusables = mobileNavRef.current?.querySelectorAll<HTMLElement>('a, button');
       if (e.key === 'Tab' && focusables && focusables.length > 0) {
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
@@ -182,7 +189,7 @@ export function Navbar() {
 
     const handlePointerDown = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
-        setMenuOpen(false);
+        closeMenu();
       }
     };
 
@@ -193,7 +200,7 @@ export function Navbar() {
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handlePointerDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, closeMenu]);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, navHref?: string) => {
     e.preventDefault();
@@ -205,7 +212,7 @@ export function Navbar() {
       }, 900);
       setScrollActiveHref(navHref);
     }
-    setMenuOpen(false);
+    closeMenu();
     navigate(href);
   };
 
@@ -292,7 +299,13 @@ export function Navbar() {
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
-              onClick={() => setMenuOpen((prev) => !prev)}
+              onClick={() => {
+                if (menuOpen) {
+                  closeMenu();
+                } else {
+                  setMenuOpen(true);
+                }
+              }}
             >
               <MenuToggleIcon open={menuOpen} duration={450} width={28} height={28} />
             </button>
@@ -312,19 +325,99 @@ export function Navbar() {
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="mobile-nav__panel">
-                {siteContent.navLinks.map((link, index) => (
-                  <m.a
-                    key={link.href}
-                    className="mobile-nav__link"
-                    href={link.href}
-                    onClick={(e) => handleLinkClick(e, link.href, link.href)}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.22, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    {link.label}
-                  </m.a>
-                ))}
+                {siteContent.navLinks.map((link, index) => {
+                  if (link.sectionId === 'services') {
+                    return (
+                      <m.div
+                        key={link.href}
+                        className="mobile-nav__dropdown"
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.22, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <button
+                          type="button"
+                          className="mobile-nav__link mobile-nav__trigger"
+                          aria-expanded={servicesOpen}
+                          aria-controls="mobile-services-dropdown"
+                          onClick={() => setServicesOpen((prev) => !prev)}
+                        >
+                          <span>{link.label}</span>
+                          <svg
+                            className={`mobile-nav__chevron${servicesOpen ? ' is-open' : ''}`}
+                            viewBox="0 0 20 20"
+                            width="20"
+                            height="20"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M5 7.5L10 12.5L15 7.5"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {servicesOpen && (
+                            <m.div
+                              id="mobile-services-dropdown"
+                              className="mobile-nav__sublist-wrap"
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                            >
+                              <div className="mobile-nav__sublist">
+                                {siteContent.services.items.map((service) => {
+                                  const isCurrentService =
+                                    route.page === 'service-detail' && route.service.id === service.id;
+                                  return (
+                                    <a
+                                      key={service.id}
+                                      className="mobile-nav__sublink"
+                                      href={service.path}
+                                      aria-current={isCurrentService ? 'page' : undefined}
+                                      data-active={isCurrentService ? 'true' : 'false'}
+                                      onClick={(e) => handleLinkClick(e, service.path, servicesNavHref)}
+                                    >
+                                      <span className="mobile-nav__sublink-main">
+                                        <span className="mobile-nav__sublink-num" aria-hidden="true">
+                                          {service.number}
+                                        </span>
+                                        <span>{service.title}</span>
+                                      </span>
+                                      <span className="mobile-nav__sublink-arrow" aria-hidden="true">
+                                        →
+                                      </span>
+                                    </a>
+                                  );
+                                })}
+                              </div>
+                            </m.div>
+                          )}
+                        </AnimatePresence>
+                      </m.div>
+                    );
+                  }
+
+                  return (
+                    <m.a
+                      key={link.href}
+                      className="mobile-nav__link"
+                      href={link.href}
+                      onClick={(e) => handleLinkClick(e, link.href, link.href)}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.22, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      {link.label}
+                    </m.a>
+                  );
+                })}
                 <a
                   className="mobile-nav__cta"
                   href="/#contact"
