@@ -51,7 +51,9 @@ export function WebsitePricing({ embedded = false }: WebsitePricingProps) {
 
             <div className="web-plan__price-row">
               <span className="web-plan__price">{tier.price}</span>
-              <span className="web-plan__billing">({tier.billing})</span>
+              <span className="web-plan__billing">
+                {tier.priceNote ? `${tier.priceNote} (${tier.billing})` : `(${tier.billing})`}
+              </span>
             </div>
 
             <ul className="web-plan__features" aria-label={`${tier.title} features`}>

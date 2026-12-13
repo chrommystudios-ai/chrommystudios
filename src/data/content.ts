@@ -55,6 +55,7 @@ export interface WebPricingTier {
   label: string;
   title: string;
   price: string;
+  priceNote?: string;
   billing: string;
   popular?: boolean;
   features: readonly string[];
@@ -475,6 +476,7 @@ export const siteContent = {
         label: 'Package 01',
         title: 'BASIC WEBSITE',
         price: '₹4,999',
+        priceNote: 'onwards',
         billing: 'one-time',
         features: [
           'Custom website design',
@@ -487,7 +489,7 @@ export const siteContent = {
         delivery: 'Estimated delivery: 3–5 working days.',
         ctaLabel: 'GET STARTED',
         whatsappMessage:
-          "Hi CHROMMY STUDIOS, I'm interested in Package 01 — BASIC WEBSITE (₹4,999 one-time). Please share the next steps.",
+          "Hi CHROMMY STUDIOS, I'm interested in Package 01 — BASIC WEBSITE (₹4,999 onwards, one-time). Please share the next steps.",
       },
       {
         id: 'premium',
@@ -495,6 +497,7 @@ export const siteContent = {
         label: 'Package 02',
         title: 'PREMIUM WEBSITE',
         price: '₹9,999',
+        priceNote: 'onwards',
         billing: 'one-time',
         popular: true,
         features: [
@@ -511,7 +514,7 @@ export const siteContent = {
         delivery: 'Estimated delivery: 5–10 working days.',
         ctaLabel: 'GET PREMIUM',
         whatsappMessage:
-          "Hi CHROMMY STUDIOS, I'm interested in Package 02 — PREMIUM WEBSITE (₹9,999 one-time). Please share the next steps.",
+          "Hi CHROMMY STUDIOS, I'm interested in Package 02 — PREMIUM WEBSITE (₹9,999 onwards, one-time). Please share the next steps.",
       },
     ] satisfies WebPricingTier[],
   },

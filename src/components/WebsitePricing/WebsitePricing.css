@@ -161,8 +161,9 @@
 
 .web-plan__price-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: 6px 10px;
   padding-bottom: 16px;
   border-bottom: 2px solid var(--ink);
 }
