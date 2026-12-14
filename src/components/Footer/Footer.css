@@ -1,11 +1,23 @@
 .site-footer {
   position: relative;
+  z-index: 1;
   border-top: var(--border-ink);
   padding-top: clamp(48px, 7vw, 84px);
   background: var(--ink);
   color: var(--paper);
   overflow: hidden;
   transition: var(--theme-transition);
+}
+
+.site-footer[data-reveal-sticky='true'] {
+  position: sticky;
+  bottom: 0;
+}
+
+.site-footer[data-reveal-sticky='true'] .footer__top,
+.site-footer[data-reveal-sticky='true'] .footer__copy,
+.site-footer[data-reveal-sticky='true'] .footer__visual {
+  will-change: transform, opacity;
 }
 
 .footer__top {

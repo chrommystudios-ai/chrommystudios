@@ -158,8 +158,22 @@ p {
   padding-inline: var(--gutter);
 }
 
+.footer-reveal-stage {
+  position: relative;
+  background: var(--ink);
+}
+
 .site-main {
+  position: relative;
+  z-index: 2;
   min-height: 100svh;
+  background: var(--paper);
+  transform-origin: center bottom;
+}
+
+.site-main[data-footer-curtain='active'] {
+  overflow: clip;
+  will-change: transform, border-radius;
 }
 
 .section {

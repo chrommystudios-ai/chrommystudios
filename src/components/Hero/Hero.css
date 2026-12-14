@@ -116,49 +116,37 @@
 .hero__actions {
   margin-top: clamp(24px, 3.2vw, 34px);
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
 }
 
-.hero__cta-primary {
+.hero__cta-primary,
+.hero__cta-demo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 50px;
-  padding: 14px 28px;
+  width: 100%;
+  height: 52px;
+  padding: 0 28px;
   border-radius: var(--radius-m);
   border: var(--border-ink);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out), background-color 0.16s ease;
+}
+
+.hero__cta-primary {
   background: var(--ink);
   color: var(--paper);
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 700;
-  transition: transform 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
 }
 
-.hero__cta-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 700;
+.hero__cta-demo {
+  background: var(--paper);
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-  text-decoration-color: var(--ink);
-  transition: color 0.16s ease, text-decoration-color 0.16s ease;
-}
-
-.hero__cta-secondary:hover {
-  color: var(--orange-deep);
-  text-decoration-color: var(--orange);
 }
 
 @media (hover: hover) {
@@ -171,6 +159,17 @@
     transform: translate(0, 0);
     box-shadow: none;
   }
+
+  .hero__cta-demo:hover {
+    transform: translate(-2px, -2px);
+    background: var(--orange);
+    box-shadow: var(--shadow-ink);
+  }
+
+  .hero__cta-demo:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
 }
 
 @media (min-width: 768px) {
@@ -180,9 +179,9 @@
 
   .hero__actions {
     width: auto;
-    flex-direction: row;
-    align-items: center;
-    gap: 28px;
+    display: inline-grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
   }
 }
 
@@ -199,11 +198,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero__cta-primary,
-  .hero__cta-secondary {
+  .hero__cta-demo {
     transition: none;
   }
 
-  .hero__cta-primary:hover {
+  .hero__cta-primary:hover,
+  .hero__cta-demo:hover {
     transform: none;
     box-shadow: none;
   }

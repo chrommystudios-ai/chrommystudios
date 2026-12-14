@@ -4,6 +4,7 @@ import { Hero } from './components/Hero/Hero';
 import { IntroPreloader } from './components/IntroPreloader/IntroPreloader';
 import { Navbar } from './components/Navbar/Navbar';
 import { PageTransition } from './components/PageTransition/PageTransition';
+import { useFooterReveal } from './hooks/useFooterReveal';
 import { normalizePath, registerRoutePreloader, useRoute } from './lib/router';
 import { applyPageSeo } from './lib/seo';
 import { initSmoothScroll } from './lib/smoothScroll';
@@ -52,6 +53,7 @@ export function App() {
 
   useEffect(() => registerRoutePreloader(preloadRouteChunks), []);
   useEffect(() => initSmoothScroll(), []);
+  useFooterReveal(routeKey);
 
   useLayoutEffect(() => {
     if (typeof window !== 'undefined' && !window.location.hash) {
@@ -66,34 +68,36 @@ export function App() {
   return (
     <LazyMotion features={domAnimation} strict>
       <Navbar />
-      <main id="main" className="site-main">
-        {route.page === 'home' && (
-          <>
-            <Hero />
-            <Suspense fallback={null}>
-              <About />
-              <Services />
-              <WebsitePricing />
-              <Contact />
+      <div className="footer-reveal-stage">
+        <main id="main" className="site-main">
+          {route.page === 'home' && (
+            <>
+              <Hero />
+              <Suspense fallback={null}>
+                <About />
+                <Services />
+                <WebsitePricing />
+                <Contact />
+              </Suspense>
+            </>
+          )}
+
+          {route.page === 'services' && (
+            <Suspense fallback={<div className="site-main" aria-hidden="true" />}>
+              <AllServicesPage key="services" />
             </Suspense>
-          </>
-        )}
+          )}
 
-        {route.page === 'services' && (
-          <Suspense fallback={<div className="site-main" aria-hidden="true" />}>
-            <AllServicesPage key="services" />
-          </Suspense>
-        )}
-
-        {route.page === 'service-detail' && (
-          <Suspense fallback={<div className="site-main" aria-hidden="true" />}>
-            <ServiceDetailPage key={route.service.slug} service={route.service} />
-          </Suspense>
-        )}
-      </main>
-      <Suspense fallback={null}>
-        <Footer />
-      </Suspense>
+          {route.page === 'service-detail' && (
+            <Suspense fallback={<div className="site-main" aria-hidden="true" />}>
+              <ServiceDetailPage key={route.service.slug} service={route.service} />
+            </Suspense>
+          )}
+        </main>
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
+      </div>
       <PageTransition />
       <IntroPreloader />
     </LazyMotion>

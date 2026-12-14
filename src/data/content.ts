@@ -95,8 +95,9 @@ export const siteContent = {
       'We build distinctive websites and AI-powered visual campaigns for brands ready to stand apart.',
     ctaLabel: 'Explore our work',
     ctaHref: '#services',
-    secondaryLabel: 'What we do',
-    secondaryHref: '#services',
+    demoLabel: 'Request a Demo',
+    demoWhatsappMessage:
+      "Hi CHROMMY STUDIOS, I'd like to request a demo for my project. Please share available slots and next steps.",
     stickerText: 'WE CREATE WEBSITES, AI ADS & VISUAL STORIES.',
     sideLabel: 'CREATIVE TECHNOLOGY STUDIO / EST. 2026',
   },
@@ -557,6 +558,7 @@ export const siteContent = {
       location: 'Remote · Worldwide',
       phone: '+91 80724 82840',
       email: 'hello@chrommystudios.in',
+      instagram: 'https://www.instagram.com/chrommystudios.in',
     },
   },
   footer: {

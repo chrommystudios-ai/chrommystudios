@@ -146,44 +146,15 @@ export function Footer() {
             </a>
             <a
               className="footer__social-link"
-              href="/#contact"
-              aria-label="X (formerly Twitter)"
-              onClick={(e) => handleNavClick(e, '/#contact')}
-            >
-              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
-                <path
-                  d="M4 4l6.5 8.5L4.3 20h2.1l5.1-5.8L16 20h4l-6.8-9L19 4h-2.1l-4.7 5.3L8 4H4Z"
-                  fill="currentColor"
-                />
-              </svg>
-            </a>
-            <a
-              className="footer__social-link"
-              href="/#contact"
+              href={siteContent.contact.details.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Instagram"
-              onClick={(e) => handleNavClick(e, '/#contact')}
             >
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.7" />
                 <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.7" />
                 <circle cx="17.3" cy="6.7" r="1" fill="currentColor" />
-              </svg>
-            </a>
-            <a
-              className="footer__social-link"
-              href="/#contact"
-              aria-label="LinkedIn"
-              onClick={(e) => handleNavClick(e, '/#contact')}
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" strokeWidth="1.7" />
-                <path
-                  d="M8 10.5v6M8 7.5v.5M12 16.5v-3.5a2.2 2.2 0 0 1 4.4 0v3.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                />
               </svg>
             </a>
           </div>

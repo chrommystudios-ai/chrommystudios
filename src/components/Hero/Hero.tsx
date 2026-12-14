@@ -17,9 +17,10 @@ export function Hero() {
     sideCaption,
     ctaLabel,
     ctaHref,
-    secondaryLabel,
-    secondaryHref,
+    demoLabel,
+    demoWhatsappMessage,
   } = siteContent.hero;
+  const demoHref = `https://wa.me/${siteContent.webPricing.whatsappNumber}?text=${encodeURIComponent(demoWhatsappMessage)}`;
   const delayOffset = useMemo(() => getRouteRevealDelay(), []);
   const lineInitial = delayOffset > 0 ? { opacity: 0, y: 24 } : { y: 14 };
   const lineAnimate = delayOffset > 0 ? { opacity: 1, y: 0 } : { y: 0 };
@@ -136,14 +137,29 @@ export function Hero() {
               </a>
 
               <a
-                className="hero__cta-secondary"
-                href={secondaryHref}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate(secondaryHref);
-                }}
+                className="hero__cta-demo"
+                href={demoHref}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {secondaryLabel}
+                <span>{demoLabel}</span>
+                <svg
+                  className="hero__cta-arrow"
+                  viewBox="0 0 18 18"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M4.5 13.5 L13.5 4.5 M6.5 4.5 H13.5 V11.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </a>
             </m.div>
           </div>
