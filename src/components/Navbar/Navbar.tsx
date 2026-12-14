@@ -1,7 +1,7 @@
 import { AnimatePresence, m, MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { siteContent } from '../../data/content';
-import { navigate, useRoute } from '../../lib/router';
+import { isPageTransitionActive, navigate, useRoute } from '../../lib/router';
 import { MenuToggleIcon } from '../ui/menu-toggle-icon';
 import './Navbar.css';
 
@@ -69,15 +69,34 @@ export function Navbar() {
   useEffect(() => {
     if (!isHomePage) return undefined;
 
+    let rafId = 0;
+    let hashSyncRaf = 0;
+
+    const syncHashHref = () => {
+      const hash = window.location.hash;
+      const matching = hash
+        ? siteContent.navLinks.find((link) => link.href.endsWith(hash))
+        : siteContent.navLinks[0];
+      if (matching) {
+        setScrollActiveHref((prev) => (prev === matching.href ? prev : matching.href));
+      }
+      if (hash) {
+        scrollLockRef.current = true;
+        window.clearTimeout(scrollTimerRef.current);
+        scrollTimerRef.current = window.setTimeout(() => {
+          scrollLockRef.current = false;
+        }, 900);
+      }
+    };
+
     if (window.location.hash) {
       scrollLockRef.current = true;
       window.clearTimeout(scrollTimerRef.current);
       scrollTimerRef.current = window.setTimeout(() => {
         scrollLockRef.current = false;
       }, 900);
+      hashSyncRaf = requestAnimationFrame(syncHashHref);
     }
-
-    let rafId = 0;
 
     const unlockScroll = () => {
       scrollLockRef.current = false;
@@ -86,7 +105,7 @@ export function Navbar() {
 
     const syncActiveSection = () => {
       rafId = 0;
-      if (scrollLockRef.current) return;
+      if (scrollLockRef.current || isPageTransitionActive()) return;
 
       const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 68;
       const probeY = headerHeight + window.innerHeight * 0.25;
@@ -134,6 +153,7 @@ export function Navbar() {
     });
     mutObserver.observe(mainEl, { childList: true, subtree: true });
 
+    window.addEventListener('app:navigate', syncHashHref);
     window.addEventListener('scroll', scheduleSync, { passive: true });
     window.addEventListener('resize', scheduleSync, { passive: true });
     window.addEventListener('scrollend', unlockScroll);
@@ -146,7 +166,9 @@ export function Navbar() {
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      if (hashSyncRaf) cancelAnimationFrame(hashSyncRaf);
       mutObserver.disconnect();
+      window.removeEventListener('app:navigate', syncHashHref);
       window.removeEventListener('scroll', scheduleSync);
       window.removeEventListener('resize', scheduleSync);
       window.removeEventListener('scrollend', unlockScroll);

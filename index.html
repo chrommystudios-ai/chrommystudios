@@ -63,7 +63,28 @@
     </noscript>
     <style>
       html { background: #FDF3E4; }
+      html[data-intro-pending='true'] { overflow: hidden; }
+      html[data-intro-pending='true']::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 9599;
+        background: #111111;
+        pointer-events: none;
+      }
     </style>
+    <script>
+      (function () {
+        try {
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.setAttribute('data-intro-pending', 'true');
+            window.setTimeout(function () {
+              document.documentElement.removeAttribute('data-intro-pending');
+            }, 1500);
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Structured Data -->
     <script type="application/ld+json">

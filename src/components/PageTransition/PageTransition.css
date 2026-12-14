@@ -1,0 +1,38 @@
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: none;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.page-transition[data-active='true'] {
+  display: block;
+}
+
+.page-transition[data-blocking='true'] {
+  pointer-events: auto;
+  cursor: wait;
+}
+
+.page-transition__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.page-transition__stroke {
+  fill: none;
+  stroke: var(--page-transition-color, var(--orange));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    display: none !important;
+  }
+}

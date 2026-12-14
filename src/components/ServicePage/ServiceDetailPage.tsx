@@ -1,6 +1,7 @@
 import { m, MotionConfig } from 'motion/react';
+import { useMemo } from 'react';
 import { siteContent, type ServiceItem } from '../../data/content';
-import { navigate } from '../../lib/router';
+import { getRouteRevealDelay, navigate } from '../../lib/router';
 import { Process } from '../Process/Process';
 import { WebsitePricing } from '../WebsitePricing/WebsitePricing';
 import './ServicePage.css';
@@ -13,6 +14,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
   const otherServices = siteContent.services.items.filter((item) => item.id !== service.id);
+  const delayOffset = useMemo(() => getRouteRevealDelay(), []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -26,7 +28,7 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
             aria-label="Breadcrumb"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: EASE }}
+            transition={{ duration: 0.4, delay: delayOffset, ease: EASE }}
           >
             <a
               className="service-breadcrumb__link"
@@ -59,7 +61,7 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
             className={`service-hero service-hero--${service.variant}`}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.06, ease: EASE }}
+            transition={{ duration: 0.5, delay: delayOffset + 0.06, ease: EASE }}
           >
             <span className="service-hero__badge">
               <span className="service-hero__badge-dot" aria-hidden="true" />
@@ -101,7 +103,7 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
               className="service-detail-card"
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.14, ease: EASE }}
+              transition={{ duration: 0.5, delay: delayOffset + 0.14, ease: EASE }}
             >
               <h2 className="service-detail-card__heading">What We Deliver</h2>
               <ul className="service-detail-card__list">
@@ -121,7 +123,7 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
               className="service-detail-card"
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.22, ease: EASE }}
+              transition={{ duration: 0.5, delay: delayOffset + 0.22, ease: EASE }}
             >
               <h2 className="service-detail-card__heading">Ideal For</h2>
               <ul className="service-detail-card__list">

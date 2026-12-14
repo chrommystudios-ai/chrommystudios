@@ -1,12 +1,14 @@
 import { m, MotionConfig } from 'motion/react';
+import { useMemo } from 'react';
 import { siteContent } from '../../data/content';
-import { navigate } from '../../lib/router';
+import { getRouteRevealDelay, navigate } from '../../lib/router';
 import './ServicePage.css';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function AllServicesPage() {
   const { heading, intro, items } = siteContent.services;
+  const delayOffset = useMemo(() => getRouteRevealDelay(), []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -17,7 +19,7 @@ export function AllServicesPage() {
             aria-label="Breadcrumb"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: EASE }}
+            transition={{ duration: 0.4, delay: delayOffset, ease: EASE }}
           >
             <a
               className="service-breadcrumb__link"
@@ -39,7 +41,7 @@ export function AllServicesPage() {
             className="service-hero"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.06, ease: EASE }}
+            transition={{ duration: 0.5, delay: delayOffset + 0.06, ease: EASE }}
           >
             <h1 className="service-hero__title" id="all-services-heading">
               {heading}
@@ -54,7 +56,7 @@ export function AllServicesPage() {
                 className={`all-service-panel all-service-panel--${service.variant}`}
                 initial={{ opacity: 0, y: 26 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.52, delay: 0.14 + index * 0.09, ease: EASE }}
+                transition={{ duration: 0.52, delay: delayOffset + 0.14 + index * 0.09, ease: EASE }}
               >
                 <div className="all-service-panel__main">
                   <div className="all-service-panel__top">

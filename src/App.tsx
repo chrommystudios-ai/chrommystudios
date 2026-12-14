@@ -1,23 +1,44 @@
 import { domAnimation, LazyMotion } from 'motion/react';
 import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
 import { Hero } from './components/Hero/Hero';
+import { IntroPreloader } from './components/IntroPreloader/IntroPreloader';
 import { Navbar } from './components/Navbar/Navbar';
-import { useRoute } from './lib/router';
+import { PageTransition } from './components/PageTransition/PageTransition';
+import { normalizePath, registerRoutePreloader, useRoute } from './lib/router';
 import { applyPageSeo } from './lib/seo';
+import { initSmoothScroll } from './lib/smoothScroll';
 
-const About = lazy(() => import('./components/About/About').then((m) => ({ default: m.About })));
-const Services = lazy(() => import('./components/Services/Services').then((m) => ({ default: m.Services })));
-const WebsitePricing = lazy(() =>
-  import('./components/WebsitePricing/WebsitePricing').then((m) => ({ default: m.WebsitePricing })),
-);
-const Contact = lazy(() => import('./components/Contact/Contact').then((m) => ({ default: m.Contact })));
-const Footer = lazy(() => import('./components/Footer/Footer').then((m) => ({ default: m.Footer })));
-const AllServicesPage = lazy(() =>
-  import('./components/ServicePage/AllServicesPage').then((m) => ({ default: m.AllServicesPage })),
-);
-const ServiceDetailPage = lazy(() =>
-  import('./components/ServicePage/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })),
-);
+const loadAbout = () => import('./components/About/About').then((m) => ({ default: m.About }));
+const loadServices = () => import('./components/Services/Services').then((m) => ({ default: m.Services }));
+const loadWebsitePricing = () =>
+  import('./components/WebsitePricing/WebsitePricing').then((m) => ({ default: m.WebsitePricing }));
+const loadContact = () => import('./components/Contact/Contact').then((m) => ({ default: m.Contact }));
+const loadFooter = () => import('./components/Footer/Footer').then((m) => ({ default: m.Footer }));
+const loadAllServicesPage = () =>
+  import('./components/ServicePage/AllServicesPage').then((m) => ({ default: m.AllServicesPage }));
+const loadServiceDetailPage = () =>
+  import('./components/ServicePage/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }));
+
+const About = lazy(loadAbout);
+const Services = lazy(loadServices);
+const WebsitePricing = lazy(loadWebsitePricing);
+const Contact = lazy(loadContact);
+const Footer = lazy(loadFooter);
+const AllServicesPage = lazy(loadAllServicesPage);
+const ServiceDetailPage = lazy(loadServiceDetailPage);
+
+async function preloadRouteChunks(path: string): Promise<void> {
+  const normalized = normalizePath(path);
+  if (normalized === '/services') {
+    await loadAllServicesPage();
+    return;
+  }
+  if (normalized.startsWith('/services/')) {
+    await loadServiceDetailPage();
+    return;
+  }
+  await Promise.all([loadAbout(), loadServices(), loadWebsitePricing(), loadContact()]);
+}
 
 export function App() {
   const route = useRoute();
@@ -28,6 +49,9 @@ export function App() {
       : route.page === 'service-detail'
         ? route.service.path
         : '/';
+
+  useEffect(() => registerRoutePreloader(preloadRouteChunks), []);
+  useEffect(() => initSmoothScroll(), []);
 
   useLayoutEffect(() => {
     if (typeof window !== 'undefined' && !window.location.hash) {
@@ -70,6 +94,8 @@ export function App() {
       <Suspense fallback={null}>
         <Footer />
       </Suspense>
+      <PageTransition />
+      <IntroPreloader />
     </LazyMotion>
   );
 }

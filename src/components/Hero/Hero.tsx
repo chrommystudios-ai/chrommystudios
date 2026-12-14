@@ -1,6 +1,7 @@
 import { m, MotionConfig } from 'motion/react';
+import { useMemo } from 'react';
 import { siteContent } from '../../data/content';
-import { navigate } from '../../lib/router';
+import { getRouteRevealDelay, navigate } from '../../lib/router';
 import { Antigravity } from './Antigravity';
 import './Hero.css';
 
@@ -19,6 +20,11 @@ export function Hero() {
     secondaryLabel,
     secondaryHref,
   } = siteContent.hero;
+  const delayOffset = useMemo(() => getRouteRevealDelay(), []);
+  const lineInitial = delayOffset > 0 ? { opacity: 0, y: 24 } : { y: 14 };
+  const lineAnimate = delayOffset > 0 ? { opacity: 1, y: 0 } : { y: 0 };
+  const subInitial = delayOffset > 0 ? { opacity: 0, y: 18 } : { y: 12 };
+  const subAnimate = delayOffset > 0 ? { opacity: 1, y: 0 } : { y: 0 };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -50,27 +56,27 @@ export function Hero() {
 
               <m.span
                 className="hero__line"
-                initial={{ y: 14 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.45, ease: EASE }}
+                initial={lineInitial}
+                animate={lineAnimate}
+                transition={{ duration: 0.48, delay: delayOffset, ease: EASE }}
               >
                 {line1}
               </m.span>
 
               <m.span
                 className="hero__line"
-                initial={{ y: 14 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.45, delay: 0.06, ease: EASE }}
+                initial={lineInitial}
+                animate={lineAnimate}
+                transition={{ duration: 0.48, delay: delayOffset + 0.06, ease: EASE }}
               >
                 {line2}
               </m.span>
 
               <m.span
                 className="hero__line hero__line--final"
-                initial={{ y: 14 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.45, delay: 0.12, ease: EASE }}
+                initial={lineInitial}
+                animate={lineAnimate}
+                transition={{ duration: 0.48, delay: delayOffset + 0.12, ease: EASE }}
               >
                 <span className="hero__highlight-wrap">
                   <m.span
@@ -78,7 +84,7 @@ export function Hero() {
                     aria-hidden="true"
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
-                    transition={{ duration: 0.4, delay: 0.18, ease: EASE }}
+                    transition={{ duration: 0.42, delay: delayOffset + 0.18, ease: EASE }}
                   />
                   <span className="hero__highlight-text">{highlightWord}</span>
                 </span>
@@ -88,9 +94,9 @@ export function Hero() {
 
             <m.p
               className="hero__sub"
-              initial={{ y: 12 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.45, delay: 0.18, ease: EASE }}
+              initial={subInitial}
+              animate={subAnimate}
+              transition={{ duration: 0.48, delay: delayOffset + 0.18, ease: EASE }}
             >
               {sideCaption}
             </m.p>
@@ -99,7 +105,7 @@ export function Hero() {
               className="hero__actions"
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.32, ease: EASE }}
+              transition={{ duration: 0.5, delay: delayOffset + 0.32, ease: EASE }}
             >
               <a
                 className="hero__cta-primary"
